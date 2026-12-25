@@ -6,9 +6,9 @@
 
 ## Review what you missed
 
-Open **Quick question** on any study day. Finishing the day leaves its question unmarked until you answer it. In the [question bank](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html), mark **Done** only after answering and handling the follow-up from memory. **Review later** records a miss. **Clear mark** resets the question.
+Use the practice link for your study day to open a question, exercise, lab or mock interview. Finishing the day leaves its question unmarked until you answer it. In the [question bank](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html), mark **Done** only after answering and handling the follow-up from memory. **Review later** records a miss. **Clear mark** resets the question.
 
-**Due today** lists scheduled questions after their review time arrives. Each new success schedules the next review in 1, 3, 7 and then 14 days. A miss restarts the interval at one day. Repeated taps count as new attempts, so record one result per attempt. Use **Missed twice or more** for recurring problems. Topic counts show completion and due reviews, not a hiring score.
+**Due today** lists scheduled questions after their review time arrives. Each new success schedules the next review in 1, 3, 7 and then 14 days. A miss restarts the interval at one day. You can practice early. Tapping Done again before the review is due keeps the same date. A first miss resets the schedule, and extra taps before that review count as the same miss. Use **Missed twice or more** for recurring problems. Topic counts show completion and due reviews, not a hiring score.
 
 Search and filters stay in the current tab. The resume link returns to the last question you opened. Progress, review dates and the last question are included with daily plans in a new backup. Old backups restore their original marks without invented dates. Legacy Review later marks enter the due list immediately. Restoring a backup replaces the records it includes. Mock timers and rehearsal checklists are temporary.
 

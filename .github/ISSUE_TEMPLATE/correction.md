@@ -6,12 +6,12 @@ title: "[Correction] "
 
 ## Where did you get stuck?
 
-Link the guide and heading. Quote only the relevant line.
+Give the question ID, study day or page link if the title does not already include it.
 
 ## What happens instead?
 
 Give a small counterexample or describe the expected behavior. For compiler problems include the Swift version, SDK and relevant build settings.
 
-## Suggested correction
+## Suggested correction (optional)
 
 Include a primary reference when available. Use fictional data and omit private interview material, credentials and personal details.

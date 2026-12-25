@@ -92,4 +92,4 @@ One person explains a fix. The other changes a constraint halfway through. Swap 
 
 ## Contribute
 
-Found a counterexample? [Read the contribution guide](CONTRIBUTING.md) and open a correction issue with the smallest failing case. Original text and code are available under the [MIT license](LICENSE). External references remain under their own terms.
+[Report a confusing answer or bug](https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=correction.md), [suggest a missing topic](https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=topic.md) or [contribute a fix](CONTRIBUTING.md). Original text and code are available under the [MIT license](LICENSE). External references remain under their own terms.

@@ -54,7 +54,9 @@ summary{padding:.65rem 0}
 <p id="reviewLine" hidden><a id="reviewLink" href="questions.html#due"></a></p>
 <footer><a href="questions.html#top50" id="shortlist">Top 50</a>
 <a href="workshop.html">Practice rounds</a><a href="questions.html">819 questions · 41 exercises</a>
-<a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation">Full guide</a></footer>
+<a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation">Full guide</a>
+<a id="feedback" href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=correction.md">Report a problem</a>
+<a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=topic.md">Suggest a topic</a></footer>
 <details><summary>Move progress to another device</summary>
 <p>Save a backup, then restore it in the other browser. This also works with backups from the original offline tracker.</p>
 <button id="backup">Save backup</button>
@@ -710,7 +712,7 @@ const plans = {
   ]
 };
 const $ = id => document.getElementById(id);
-const related={"7": ["Q001", "Q005", "Q818", "Q107", "Q187", "C01", "Q545"], "30": ["Q001", "Q002", "Q023", "Q052", "C01", "C13", "Q232", "Q091", "Q107", "Q124", "Q132", "Q473", "Q501", "Q785", "Q202", "Q082", "Q806", "Q230", "Q246", "Q661", "Q546", "Q657", "Q389", "Q291", "Q358", "C34", "Q544", "Q749", "Q676", "Q553"], "90": ["Q001", "Q002", "Q007", "Q023", "Q020", "Q026", "Q232", "C01", "C05", "C09", "C25", "C11", "C13", "C15", "Q052", "Q054", "Q044", "Q048", "Q515", "Q537", "Q031", "Q091", "Q094", "Q103", "Q107", "Q118", "Q100", "Q812", "Q756", "Q761", "Q770", "Q776", "Q781", "Q784", "Q785", "Q609", "Q473", "Q456", "Q457", "Q482", "Q501", "Q452", "Q818", "Q061", "Q070", "Q806", "Q085", "Q088", "Q800", "Q202", "Q187", "Q211", "Q213", "Q215", "Q230", "Q546", "Q246", "Q249", "Q261", "Q633", "Q636", "Q389", "Q655", "Q224", "Q291", "Q553", "Q277", "Q312", "Q346", "Q358", "Q664", "Q811", "Q403", "Q541", "Q542", "Q723", "Q749", "C19", "C21", "C24", "C26", "C40", "Q744", "Q741", "Q197", "Q676", "Q545", "Q655", "Q732", "Q750"]};
+const related={"7": ["Q001", "Q005", "Q818", "Q107", "Q187", "C01", "round7"], "30": ["Q001", "Q002", "Q023", "Q052", "C01", "C13", "Q232", "Q091", "Q107", "Q124", "Q132", "Q473", "Q501", "Q107", "Q202", "Q082", "Q806", "Q230", "Q246", "Q661", "round6", "Q657", "Q389", "Q291", "Q358", "C34", "Q544", "Q749", "round7", "mocks"], "90": ["Q001", "Q002", "Q007", "Q023", "Q020", "Q026", "Q232", "C01", "C05", "C09", "C25", "C11", "C13", "C04", "Q052", "Q054", "Q044", "Q048", "Q515", "Q537", "Q033", "Q091", "Q094", "Q103", "Q107", "Q118", "Q100", "Q107", "Q756", "Q761", "Q770", "Q776", "Q781", "Q784", "Q789", "Q609", "Q473", "Q456", "Q457", "Q482", "Q501", "lab8", "Q818", "Q061", "Q070", "Q806", "Q085", "Q088", "lab3", "Q202", "Q187", "Q211", "Q213", "Q215", "Q230", "Q432", "Q246", "Q249", "Q261", "Q633", "Q636", "Q389", "design1", "Q224", "Q291", "Q553", "Q277", "Q312", "Q346", "Q358", "Q664", "Q811", "Q403", "Q541", "Q542", "Q723", "design1", "C19", "C21", "C24", "C26", "Q672", "Q744", "design3", "C36", "round7", "Q553", "design4", "round7", "mocks"]};
 const key = "ios-prep-progress-v1";
 const blank = () => Object.fromEntries(Object.keys(plans).map(n => [n, Array(Number(n)).fill(null)]));
 let saved = {version:1, plan:"30", marks:blank()};
@@ -721,16 +723,59 @@ function valid(data) {
       data.marks[n].every(i => [null,0,1,2,3].includes(i)));
 }
 
+let memoryOnly=false;
 function warning() {
   $("storage").hidden=true;
   $("warning").textContent="Saving is blocked. Use Save backup before closing this tab.";
 }
-try {
-  const stored=JSON.parse(localStorage.getItem(key));
-  if (valid(stored)) saved=stored;
-} catch { warning(); }
-function save() {
-  try { localStorage.setItem(key,JSON.stringify(saved)); } catch { warning(); }
+function readPlan() {
+  if (memoryOnly) return null;
+  try {
+    const raw=localStorage.getItem(key);
+    if (raw===null) return {version:1,plan:"30",marks:blank()};
+    const stored=JSON.parse(raw);
+    if (valid(stored)) {
+      // Separate day writes survive simultaneous saves of the shared snapshot.
+      for (const plan of Object.keys(plans)) {
+        stored.marks[plan].forEach((_,day)=>{
+          const rawMark=localStorage.getItem(dayKey(plan,day));
+          if (rawMark===null) return;
+          const mark=JSON.parse(rawMark);
+          if (mark.generation===stored.generation && [null,0,1,2,3].includes(mark.value))
+            stored.marks[plan][day]=mark.value;
+        });
+      }
+      return stored;
+    }
+  } catch {}
+  memoryOnly=true;
+  warning();
+  return null;
+}
+function dayKey(plan,day) { return key+"-"+plan+"-"+day; }
+saved=readPlan() ?? saved;
+function save(change) {
+  if (memoryOnly) return;
+  try {
+    if (change) {
+      const {plan,day}=change;
+      localStorage.setItem(dayKey(plan,day),JSON.stringify({
+        generation:saved.generation,value:saved.marks[plan][day]
+      }));
+    }
+    localStorage.setItem(key,JSON.stringify(saved));
+  }
+  catch { memoryOnly=true; warning(); }
+}
+// Share results across tabs, keeping each tab on its own lesson.
+function syncMarks() {
+  const latest=readPlan();
+  if (!latest) return;
+  if (saved.generation!==latest.generation) resetUndo();
+  saved.generation=latest.generation;
+  saved.marks=latest.marks;
+  if (previous && saved.marks[previous.plan][previous.day]!==previous.value) resetUndo();
+  if (saved.day===-1) saved.day=nextDay(saved.marks[saved.plan]);
 }
 let previous=null;
 function nextDay(marks,after=-1) {
@@ -743,6 +788,8 @@ function render() {
   const review=marks.filter(m=>m!==null && m!==3).length;
   const i=saved.day;
   $("plan").value=n;
+  const context=i<0 ? n+"-day plan" : n+"-day plan, day "+(i+1);
+  $("feedback").href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=correction.md&title="+encodeURIComponent("[Tracker] "+context+" — ");
   $("welcome").hidden=marks.some(x=>x!==null);
   $("shortlist").hidden=!$("welcome").hidden;
   $("summary").textContent=done+" of "+n+" done"+(review?" · "+review+" to review":"");
@@ -755,7 +802,14 @@ function render() {
   marks.forEach((m,j)=>$("day").add(new Option("Day "+(j+1)+(m===null?"":" · "+label(m)),String(j))));
   $("day").value=String(i);
   $("drill").hidden=i===-1;
-  if(i>=0) $("drill").href="questions.html#"+related[n][i];
+  if (i>=0) {
+    const target=related[n][i];
+    const bank=/^[QC]\d+$/.test(target);
+    $("drill").href=(bank?"questions.html#":"workshop.html#")+target;
+    $("drill").textContent=bank ? (target.startsWith("C")?"Coding exercise":"Quick question")
+      : target==="mocks"?"Choose a mock":target.startsWith("lab")?"Practice lab"
+      : target.startsWith("design")?"Design case":"Mock interview";
+  }
   $("actions").hidden=$("lesson").hidden=i===-1;
   if (i===-1) {
     $("title").textContent="All "+n+" days complete";
@@ -768,20 +822,23 @@ function render() {
   $("lesson").href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/blob/main/"+path;
 
 }
-function resume() {
+function resume(persist=true,change) {
   const marks=saved.marks[saved.plan];
   if (!Number.isInteger(saved.day) || saved.day<0 || saved.day>=marks.length) saved.day=nextDay(marks);
-  save();
+  if (persist) save(change);
   render();
 }
 function mark(value) {
-  previous=JSON.stringify(saved);
+  syncMarks();
+  if (saved.day<0) return;
+  const {plan,day}=saved;
+  previous={plan,day,before:saved.marks[plan][day],value};
   const marks=saved.marks[saved.plan];
   marks[saved.day]=value;
   const next=nextDay(marks,saved.day);
   $("notice").textContent=next===saved.day?"This is the last task to review. Come back when you’re ready.":"";
   saved.day=next;
-  save();
+  save(previous);
   render();
   if (next===-1) $("day").focus();
 }
@@ -791,15 +848,30 @@ function resetUndo() {
 }
 $("done").onclick=()=>mark(3);
 $("review").onclick=()=>mark(1);
-$("undo").onclick=()=>{ saved=JSON.parse(previous); resetUndo(); resume(); $("done").focus(); };
-$("plan").onchange=()=>{ resetUndo(); saved.plan=$("plan").value; saved.day=null; resume(); };
-$("day").onchange=()=>{ resetUndo(); saved.day=Number($("day").value); resume(); };
+$("undo").onclick=()=>{
+  syncMarks();
+  if (!previous) { render(); return; }
+  const {plan,day,before}=previous;
+  saved.marks[plan][day]=before;
+  saved.plan=plan;
+  saved.day=day;
+  resetUndo(); resume(true,{plan,day}); $("done").focus();
+};
+$("plan").onchange=()=>{
+  const plan=$("plan").value;
+  syncMarks(); resetUndo(); saved.plan=plan; saved.day=null; resume();
+};
+$("day").onchange=()=>{
+  const day=Number($("day").value);
+  syncMarks(); resetUndo(); saved.day=day; resume();
+};
 $("backup").onclick=()=>{
+  syncMarks();
   const a=document.createElement("a");
   a.download="ios-study-progress.json";
   let recall;
   try {recall=Recall.read()} catch {warning(); $("notice").textContent="Only the daily plan could be backed up."; }
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({...saved,recall})],{type:"application/json"}));
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,plan:saved.plan,day:saved.day,marks:saved.marks,recall})],{type:"application/json"}));
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("restore").onclick=()=>$("file").click();
@@ -813,9 +885,11 @@ $("file").onchange=async()=>{
       data.questions!==undefined ? Recall.legacy(data.questions) : undefined;
     if(recall!==undefined && !Recall.validate(recall)) throw Error();
     if(!confirm(recall ? "Replace daily plans and question progress with this backup?" : "Replace daily plans only?")) return;
+    // A new generation invalidates all earlier day overrides in one write.
+    const generation=Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
     if(recall) Recall.write(recall);
     reviewCount();
-    saved={version:1,plan:data.plan,marks:Object.fromEntries(Object.keys(plans).map(n=>[n,data.marks[n]]))};
+    saved={version:1,generation,plan:data.plan,marks:Object.fromEntries(Object.keys(plans).map(n=>[n,data.marks[n]]))};
     resetUndo(); saved.day=data.day; resume();
     $("notice").textContent="Backup restored.";
   } catch { $("notice").textContent="Invalid backup. Your results are unchanged."; }
@@ -829,9 +903,16 @@ function reviewCount(){
     $("reviewLink").textContent=due+" questions due for review";
   }catch{warning()}
 }
-window.addEventListener("pageshow",reviewCount);
-window.addEventListener("storage",reviewCount);
+function refreshPlan() {
+  syncMarks();
+  resume(false);
+}
+window.addEventListener("pageshow",()=>{ refreshPlan(); reviewCount(); });
+window.addEventListener("storage",event=>{
+  if (event.key===key || event.key===null || event.key.startsWith(key+"-")) refreshPlan();
+  if (event.key===Recall.key || event.key===null) reviewCount();
+});
 reviewCount();
-resume();
+resume(false);
 </script>
 </html>

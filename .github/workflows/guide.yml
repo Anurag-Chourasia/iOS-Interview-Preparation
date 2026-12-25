@@ -1,0 +1,39 @@
+name: Guide checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check chapters, links, questions and study plans
+        run: |
+          python3 -m venv "$RUNNER_TEMP/guide"
+          "$RUNNER_TEMP/guide/bin/pip" install markdown-it-py==3.0.0 beautifulsoup4==4.14.3
+          "$RUNNER_TEMP/guide/bin/python" checks/guide.py
+      - name: Test the tracker in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --ignore-scripts playwright@1.56.1
+          python3 -m http.server 48762 --bind 127.0.0.1 --directory docs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 5 --retry-connrefused --fail --silent http://127.0.0.1:48762/ >/dev/null
+          NODE_PATH="$RUNNER_TEMP/browser/node_modules" node checks/tracker.cjs
+  swift:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test the practice package
+        run: swift test --package-path Practice -Xswiftc -warnings-as-errors
+      - name: Run all standalone coding exercises
+        run: python3 checks/exercises.py

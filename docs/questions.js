@@ -44,6 +44,14 @@ const data=cards.map((c,i)=>{
   const item={c,i,concept,labels,content,group,topic:normalize(group.querySelector("h2").textContent)};
   c.addEventListener("toggle",()=>{
     if(!c.open)return;
+    if (!c.querySelector(".feedback")) {
+      const link=document.createElement("a");
+      link.className="feedback";
+      link.textContent="Report an issue";
+      link.setAttribute("aria-label","Report an issue with "+c.id);
+      link.href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/issues/new?template=correction.md&title="+encodeURIComponent("[Correction] "+c.id+" — ");
+      c.querySelector(".answer").append(link);
+    }
     const extra=c.querySelector("[data-example]");
     if(extra && !extra.firstChild) extra.append($(extra.dataset.example).content.cloneNode(true));
     if(group.hidden || c.hidden)return;

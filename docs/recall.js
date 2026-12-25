@@ -43,9 +43,14 @@ const Recall = (() => {
     if(choice==="-") delete data.schedule[id];
     else {
       const pass=choice==="d";
-      const stage=pass ? Math.min(4,old[1]+1) : 0;
-      const days=[1,1,3,7,14][stage];
-      data.schedule[id]=[Date.now()+days*86400000,stage,old[2]+(pass?0:1)];
+      const now=Date.now();
+      // Before the due time, only the first lapse can change the schedule.
+      // Stage zero records that lapse even if the user toggles back to Done.
+      if (now>=old[0] || (!pass && old[1]>0)) {
+        const stage=pass ? Math.min(4,old[1]+1) : 0;
+        const days=[1,1,3,7,14][stage];
+        data.schedule[id]=[now+days*86400000,stage,old[2]+(pass?0:1)];
+      }
     }
     data.last=id;
     data.marks=data.marks.slice(0,index)+choice+data.marks.slice(index+1);
