@@ -68,6 +68,6 @@ Read [typography](https://developer.apple.com/design/human-interface-guidelines/
 
 **Check yourself** — A customer must choose one pickup slot from 40 options. Which control works at the largest text size?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Dynamic programming and windows](state.md) · [Next · UIKit](uikit.md)

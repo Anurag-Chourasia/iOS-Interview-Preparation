@@ -1,10 +1,10 @@
 # 30 days of iOS interview preparation
 
-[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Progress](PROGRESS.md)
+[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Open tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)
 
 **Allow 45–75 minutes per day.** Use one small order screen throughout the month. Keep a sketch, tests or working code as evidence. On mock days answer aloud before revealing the example.
 
-Choose your [level](ROADMAP.md) first. For each task, start without notes, open the linked section to check your reasoning and change one constraint. Use the [scoring guide](PROGRESS.md#score-an-answer) before you tick the box. Use the [personal tracker](PROGRESS.md#save-your-place) or copy this checklist into your notes.
+Try each task before opening the lesson. Change one constraint and explain what breaks. Use the tracker to save progress or copy the checklist into your notes.
 
 [Days 1 to 7](#days-1-to-7) · [Days 8 to 14](#days-8-to-14) · [Days 15 to 21](#days-15-to-21) · [Days 22 to 30](#days-22-to-30)
 

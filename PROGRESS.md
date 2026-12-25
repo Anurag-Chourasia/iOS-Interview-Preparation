@@ -1,16 +1,21 @@
-# Your interview practice log
+# Track your practice
 
-[Home](README.md) · [Roadmap](ROADMAP.md) · [Questions](QUESTIONS.md) · [7 days](7-DAYS.md) · [30 days](30-DAYS.md) · [90 days](90-DAYS.md)
+**[Open the tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)**
 
 ## Save your place
 
-GitHub shows the daily checklists to everyone. It does not save personal ticks for visitors.
+1. Try the task, then open the lesson to check your answer.
+2. Pick **Done** if you can explain it. Pick **Review later** to try again after the new tasks.
+3. Come back in the same browser on the same device. The tracker resumes automatically.
 
-**For automatic tracking**, open [tracker.html](docs/index.html) on GitHub, use **Download raw file** and open the saved file in a browser. Choose your plan and score each attempt. The tracker shows the next untried day and the answers to revisit. Lesson links open the public guide online.
+Made a mistake? Choose **Undo** right away or select the day again.
 
-Scores live in this browser on this device when storage is available. Keep the file in the same location. Download a backup before clearing browser data, switching devices or replacing the file. If local files cannot run scripts on your device, use the notes version below.
+Progress stays in this browser. Private browsing or clearing site data can erase it. To switch browsers or devices, open **Move progress to another device**, save a backup and restore it in the new browser. An earlier offline tracker backup works too.
 
-**For a Markdown checklist**, copy your plan into a private note and change `[ ]` to `[x]` as you go. Record the next day and your weakest answers in the [session log](#session-log). Keep personal interview notes out of public issues and pull requests.
+[Home](README.md) · [Questions](QUESTIONS.md) · [Roadmap](ROADMAP.md)
+
+<details>
+<summary>Optional scoring and a private notes template</summary>
 
 ## Score an answer
 
@@ -52,3 +57,5 @@ Next day or chapter
 - [ ] Tell a [real decision story](guides/behavioral.md) and name the evidence behind your choice.
 
 If you miss a day, resume at the first unfinished task. Keep earlier scores so you can see what improved.
+
+</details>

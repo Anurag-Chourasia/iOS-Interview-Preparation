@@ -289,6 +289,6 @@ assert(unmatched([0, 0, Int.min, 0]) == Int.min)
 
 **Check yourself** — Why does choosing the largest coin first fail for six with denominations one, three and four?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Lists, trees and graphs](traversal.md) · [Next · Human Interface Guidelines](interface.md)

@@ -1,10 +1,10 @@
 # 90 days of iOS interview practice
 
-[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Progress](PROGRESS.md)
+[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Open tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)
 
 **Allow 30–60 minutes per day.** Build a pickup feature over twelve weeks, then spend six days interviewing. Every seventh day is a lighter review. A notebook and code traces are enough to begin. Use Xcode for the implementation sessions when available.
 
-Choose your [level](ROADMAP.md) first. For each task, start without notes, open the linked section to check your reasoning and change one constraint. Use the [scoring guide](PROGRESS.md#score-an-answer) before you tick the box. Use the [personal tracker](PROGRESS.md#save-your-place) or copy this checklist into your notes.
+Try each task before opening the lesson. Change one constraint and explain what breaks. Use the tracker to save progress or copy the checklist into your notes.
 
 [Days 1 to 7](#days-1-to-7) · [Days 8 to 14](#days-8-to-14) · [Days 15 to 21](#days-15-to-21) · [Days 22 to 28](#days-22-to-28) · [Days 29 to 35](#days-29-to-35) · [Days 36 to 42](#days-36-to-42) · [Days 43 to 49](#days-43-to-49) · [Days 50 to 56](#days-50-to-56) · [Days 57 to 63](#days-57-to-63) · [Days 64 to 70](#days-64-to-70) · [Days 71 to 77](#days-71-to-77) · [Days 78 to 84](#days-78-to-84) · [Days 85 to 90](#days-85-to-90)
 

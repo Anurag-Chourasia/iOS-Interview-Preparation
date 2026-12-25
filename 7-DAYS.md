@@ -1,10 +1,10 @@
 # 7 days of iOS interview revision
 
-[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Progress](PROGRESS.md)
+[Home](README.md) · [Roadmap](ROADMAP.md) · [Question index](QUESTIONS.md) · [Open tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)
 
 **Allow 45–60 minutes per day.** Use this sprint to expose gaps before an upcoming interview. Spend 10 minutes recalling, 25 minutes solving and the remaining time answering follow-ups.
 
-Choose your [level](ROADMAP.md) first. For each task, start without notes, open the linked section to check your reasoning and change one constraint. Use the [scoring guide](PROGRESS.md#score-an-answer) before you tick the box. Use the [personal tracker](PROGRESS.md#save-your-place) or copy this checklist into your notes.
+Try each task before opening the lesson. Change one constraint and explain what breaks. Use the tracker to save progress or copy the checklist into your notes.
 
 [Days 1 to 3](#days-1-to-3) · [Days 4 to 7](#days-4-to-7)
 

@@ -150,6 +150,6 @@ Read [Apple's accessibility guidance](https://developer.apple.com/design/human-i
 
 **Check yourself** — What can pass a label assertion yet still sound wrong when a customer hears the total?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · SwiftUI](swiftui.md) · [Next · Localization](localization.md)

@@ -230,6 +230,6 @@ Consult Apple's [controller lifecycle](https://developer.apple.com/documentation
 
 **Check yourself** — An old image returns after the cell displays the same order again. Why is comparing order IDs insufficient?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Human Interface Guidelines](interface.md) · [Next · SwiftUI](swiftui.md)

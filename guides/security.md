@@ -161,6 +161,6 @@ This intentionally accepts a narrow canonical format. A valid ID remains only a 
 
 **Check yourself** — A token arrives after sign-out and another sign-in. What stops the older session from overwriting the new one?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Performance](performance.md) · [Next · Code quality](quality.md)

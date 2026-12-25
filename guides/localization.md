@@ -110,6 +110,6 @@ Read [string catalogs](https://developer.apple.com/documentation/xcode/localizin
 
 **Check yourself** — A customer in France buys a UK order. Which setting controls the currency and which controls the separator?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Accessibility](accessibility.md) · [Next · Architecture and SOLID](architecture.md)

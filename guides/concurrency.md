@@ -231,6 +231,6 @@ Read [DispatchQueue](https://developer.apple.com/documentation/dispatch/dispatch
 
 **Check yourself** — Can two callers observe one available seat without a data race? Point to the decision that must stay together.
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Memory management](memory.md) · [Next · Objective-C runtime](runtime.md)

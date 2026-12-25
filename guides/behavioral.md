@@ -56,6 +56,6 @@ Repeat the weakest part with a partner. Ask them to interrupt once with “How d
 
 **Check yourself** — What evidence changed your own position in a disagreement, and what did you personally do next?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Large-scale systems](scale.md) · [Next · Mock interview](order-tracking-interview.md)

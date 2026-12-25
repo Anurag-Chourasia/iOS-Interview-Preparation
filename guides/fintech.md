@@ -117,6 +117,6 @@ assert(bridged.decimalValue == rounded)
 
 **Check yourself** — A customer sees a timeout and support sees an authorization. What state should the app show next?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · System design](design.md) · [Next · Large-scale systems](scale.md)

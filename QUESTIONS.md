@@ -2,7 +2,7 @@
 
 Use **⌘F** on Mac, **Ctrl+F** on Windows or **Find in Page** on mobile. Search by concept, API name or coding problem. Each link opens the section containing the prompt. Predict the answer before reading it.
 
-[Roadmap](ROADMAP.md) · [Coding problems](guides/coding.md) · [Progress](PROGRESS.md) · [Home](README.md)
+[Roadmap](ROADMAP.md) · [Coding problems](guides/coding.md) · [Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Home](README.md)
 
 **Quick lookups** — [ARC](guides/memory.md#draw-the-owners) · [Actor reentrancy](guides/concurrency.md#protect-a-decision) · [Core Data](guides/persistence.md#understand-the-stack) · [Two Sum](guides/arrays.md#two-receipts-add-to-a-refund) · [SOLID](guides/architecture.md#make-solid-observable) · [Cell reuse](guides/uikit.md#reuse-the-view-without-reusing-the-answer)
 

@@ -17,7 +17,7 @@
 - **[30-day preparation](30-DAYS.md)** for one focused exercise a day and weekly practice interviews.
 - **[90-day course](90-DAYS.md)** if you are learning the foundations or want to build and defend a complete feature.
 
-**Unsure?** If you can explain your first answer and name a failure case, try 30 days. If either part feels unfamiliar, take 90 days. Use the [progress sheet](PROGRESS.md) to record the next day and revisit weak answers.
+**Unsure?** If you can explain your first answer and name a failure case, try 30 days. If either part feels unfamiliar, take 90 days. Use the [tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) to save your place and revisit weak answers.
 
 ## Adjust the depth of each exercise
 

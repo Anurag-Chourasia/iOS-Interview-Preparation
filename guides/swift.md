@@ -283,6 +283,6 @@ Check the Swift language guide on [ownership](https://docs.swift.org/swift-book/
 
 **Check yourself** — If a struct contains a class, which edits are visible in both copies?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Start here](../ROADMAP.md) · [Next · Memory management](memory.md)

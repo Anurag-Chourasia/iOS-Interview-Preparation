@@ -194,6 +194,6 @@ References include [XCTest](https://developer.apple.com/documentation/xctest), [
 
 **Check yourself** — Which two tests would detect both clearing every pending edit and never clearing one?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · RxSwift](rxswift.md) · [Next · Debugging](debugging.md)

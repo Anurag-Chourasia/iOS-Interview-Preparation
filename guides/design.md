@@ -98,6 +98,6 @@ assert(feed.posts[4]?.version == 2)
 
 **Check yourself** — Which guarantee can chat, streaming and a ledger share, and which event may each safely drop?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · App Store distribution](distribution.md) · [Next · Fintech](fintech.md)

@@ -261,6 +261,6 @@ assert(firstMatch([], 1) == nil)
 
 **Check yourself** — Explain why checking for a complement after inserting the current element can produce a false match.
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Coding practice](coding.md) · [Next · Strings and stacks](strings.md)

@@ -115,6 +115,6 @@ Read [current entitlements](https://developer.apple.com/documentation/storekit/t
 
 **Check yourself** — A purchase succeeds and the app closes before finishing the transaction. How do you avoid double credit?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · CI and delivery](delivery.md) · [Next · System design](design.md)

@@ -103,6 +103,6 @@ assert(route(orderID: 42, visibleOrders: [42]) == .order(42))
 
 **Check yourself** — How can the provider report success while the customer never sees a pickup update?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Persistence](persistence.md) · [Next · Platform features](features.md)

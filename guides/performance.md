@@ -102,6 +102,6 @@ See [launch performance](https://developer.apple.com/documentation/xcode/reducin
 
 **Check yourself** — Two frame traces have equal averages. Which measurement exposes the visible pause?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Debugging](debugging.md) · [Next · Security](security.md)

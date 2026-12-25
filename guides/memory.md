@@ -159,6 +159,6 @@ Read Apple's guides to [memory investigation](https://developer.apple.com/docume
 
 **Check yourself** — A menu survives dismissal. Which reference would you inspect first, and how would you prove the fix?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Swift fundamentals](swift.md) · [Next · Concurrency](concurrency.md)

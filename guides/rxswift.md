@@ -164,6 +164,6 @@ Consult the [observable contract](https://docs.rxswift.org/protocols/observablet
 
 **Check yourself** — Why does asSingle wait after one value? What changes if another value arrives before completion?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Platform features](features.md) · [Next · Testing](testing.md)

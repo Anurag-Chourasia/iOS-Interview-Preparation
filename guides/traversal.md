@@ -315,6 +315,6 @@ assert(!possible(1, [(0,0)]))
 
 **Check yourself** — Two nodes have identical labels. How do you prove a loop exists without confusing value and identity?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Strings and stacks](strings.md) · [Next · Dynamic programming and windows](state.md)

@@ -113,6 +113,6 @@ Practice reviewing the [stale acknowledgement tests](testing.md#make-the-bug-det
 
 **Check yourself** — A shorter function collapses pending and declined into nil. Which caller behavior could change?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Security](security.md) · [Next · CI and delivery](delivery.md)

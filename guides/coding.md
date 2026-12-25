@@ -70,6 +70,6 @@ For a mock round, let your partner pick one change halfway through. Try duplicat
 
 **Check yourself** — Pick a problem and explain the invariant before opening its solution.
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Objective-C runtime](runtime.md) · [Next · Arrays and search](arrays.md)

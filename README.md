@@ -1,12 +1,22 @@
 # iOS Interview Preparation
 
-**[Start here · Choose your level and get your first exercise](ROADMAP.md)**
+**[Start practicing →](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)**
 
-Learn Swift and iOS through interview questions, runnable examples and cases where a reasonable answer breaks. Each route starts with one problem and ends with a way to check your reasoning.
+Try one question. Open the lesson to check your answer. Choose **Done** or **Review later**. Your browser saves your place automatically.
 
-Already studying? [7 days](7-DAYS.md) · [30 days](30-DAYS.md) · [90 days](90-DAYS.md) · [Track progress](PROGRESS.md)
+[Find a question](QUESTIONS.md) · [Browse 41 coding exercises](guides/coding.md) · [Choose your level](ROADMAP.md)
 
-Looking for one concept? [Search the question index](QUESTIONS.md) or [browse 41 coding exercises](guides/coding.md).
+<details>
+<summary>Study plans and progress</summary>
+
+The tracker starts with 30 days. Switch plans at any time. Each plan keeps its own progress.
+
+[7-day revision](7-DAYS.md) · [30-day preparation](30-DAYS.md) · [90-day course](90-DAYS.md) · [Saving and backups](PROGRESS.md)
+
+</details>
+
+<details>
+<summary>Browse all 32 chapters</summary>
 
 ## Try a five-minute interview
 
@@ -55,6 +65,11 @@ An order was ready. Then the screen went back to “Preparing”. What happened?
 - [Fintech](guides/fintech.md) — reconcile an uncertain payment and preserve the smallest currency unit.
 - [Large-scale systems](guides/scale.md) — decide whether to expand a rollout when clicks rise but customers struggle.
 
+</details>
+
+<details>
+<summary>Run the examples and practice with a partner</summary>
+
 ## Run the examples
 
 Most Swift blocks are independent. Save one as `main.swift` and run `swift -swift-version 6 main.swift` on a Mac with the relevant SDK. Use an iOS playground or app target for UIKit, SwiftUI and accessibility examples. For XCTest, combine the blocks from the testing chapter in a test target. The RxSwift examples were tested with RxSwift 6.10.2.
@@ -70,6 +85,8 @@ The examples were exercised with Swift 6 on macOS, XCTest, RxSwift and an iOS si
 Try the [behavioral interview rehearsal](guides/behavioral.md) with a real example of disagreement, failure or mentoring.
 
 One person explains a fix. The other changes a constraint halfway through. Swap roles and identify the smallest test that distinguishes the two designs.
+
+</details>
 
 ## Contribute
 

@@ -87,6 +87,6 @@ Read [Apple's symbolication guide](https://developer.apple.com/documentation/xco
 
 **Check yourself** — A production crash has only addresses. How do you decide whether an archive contains matching symbols?
 
-[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+[Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Progress help](../PROGRESS.md)
 
 [Previous · Testing](testing.md) · [Next · Performance](performance.md)
