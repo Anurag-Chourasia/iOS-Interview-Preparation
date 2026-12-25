@@ -6,7 +6,7 @@
 
 GitHub shows the daily checklists to everyone. It does not save personal ticks for visitors.
 
-**For automatic tracking**, open [tracker.html](tracker.html) on GitHub, use **Download raw file** and open the saved file in a browser. Choose your plan and score each attempt. The tracker shows the next untried day and the answers to revisit. Lesson links open the public guide online.
+**For automatic tracking**, open [tracker.html](docs/index.html) on GitHub, use **Download raw file** and open the saved file in a browser. Choose your plan and score each attempt. The tracker shows the next untried day and the answers to revisit. Lesson links open the public guide online.
 
 Scores live in this browser on this device when storage is available. Keep the file in the same location. Download a backup before clearing browser data, switching devices or replacing the file. If local files cannot run scripts on your device, use the notes version below.
 
