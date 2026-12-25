@@ -3,7 +3,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Study tracker · iOS Interview Preparation</title>
+<title>iOS Interview Preparation · Swift, coding and mock interviews</title>
+<meta name="description" content="Practice 819 iOS questions and 41 Swift exercises. Start a 7-, 30- or 90-day plan, try a timed interview and save progress in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iOS Interview Preparation · Swift, coding and mock interviews">
+<meta property="og:description" content="Practice 819 iOS questions and 41 Swift exercises. Start a 7-, 30- or 90-day plan, try a timed interview and save progress in your browser.">
+<meta property="og:url" content="https://anurag-chourasia.github.io/iOS-Interview-Preparation/">
+<link rel="canonical" href="https://anurag-chourasia.github.io/iOS-Interview-Preparation/">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f3f6fa;color:#112b45;font:1rem/1.55 system-ui,sans-serif}
@@ -33,6 +39,7 @@ summary{padding:.65rem 0}
 <header><h1>iOS interview practice</h1>
 <select id="plan" aria-label="Study plan"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></header>
 <noscript>Turn on JavaScript to save your progress.</noscript>
+<p id="welcome">New here? Try today’s task aloud, then check the lesson. Short on time? <a href="questions.html#top50">Start with 50 essentials</a>.</p>
 <p id="summary"></p>
 <progress aria-label="Completed days" id="meter"></progress>
 <div id="warning" role="alert"></div>
@@ -41,10 +48,12 @@ summary{padding:.65rem 0}
 <h2 id="title"></h2>
 <p id="task"></p>
 <a target="_blank" rel="noopener noreferrer" id="lesson">Open lesson ↗</a>
-<div class="row" id="actions"><button id="done">Done</button><button id="review">Review later</button></div>
+<a id="drill" style="float:right">Quick question</a><div style="clear:both"></div><div class="row" id="actions"><button id="done">Done</button><button id="review">Review later</button></div>
 </section>
 <div class="row"><span id="storage">Progress saves in this browser on this device.</span><button id="undo" hidden>Undo</button></div>
-<footer><a href="questions.html">799 questions · 41 exercises</a>
+<p id="reviewLine" hidden><a id="reviewLink" href="questions.html#due"></a></p>
+<footer><a href="questions.html#top50" id="shortlist">Top 50</a>
+<a href="workshop.html">Practice rounds</a><a href="questions.html">819 questions · 41 exercises</a>
 <a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation">Full guide</a></footer>
 <details><summary>Move progress to another device</summary>
 <p>Save a backup, then restore it in the other browser. This also works with backups from the original offline tracker.</p>
@@ -54,6 +63,7 @@ summary{padding:.65rem 0}
 </details>
 <div id="notice" role="status"></div>
 </main>
+<script src="recall.js"></script>
 <script>
 "use strict";
 const plans = {
@@ -700,7 +710,7 @@ const plans = {
   ]
 };
 const $ = id => document.getElementById(id);
-const questionKey="ios-prep-questions-v1";
+const related={"7": ["Q001", "Q005", "Q818", "Q107", "Q187", "C01", "Q545"], "30": ["Q001", "Q002", "Q023", "Q052", "C01", "C13", "Q232", "Q091", "Q107", "Q124", "Q132", "Q473", "Q501", "Q785", "Q202", "Q082", "Q806", "Q230", "Q246", "Q661", "Q546", "Q657", "Q389", "Q291", "Q358", "C34", "Q544", "Q749", "Q676", "Q553"], "90": ["Q001", "Q002", "Q007", "Q023", "Q020", "Q026", "Q232", "C01", "C05", "C09", "C25", "C11", "C13", "C15", "Q052", "Q054", "Q044", "Q048", "Q515", "Q537", "Q031", "Q091", "Q094", "Q103", "Q107", "Q118", "Q100", "Q812", "Q756", "Q761", "Q770", "Q776", "Q781", "Q784", "Q785", "Q609", "Q473", "Q456", "Q457", "Q482", "Q501", "Q452", "Q818", "Q061", "Q070", "Q806", "Q085", "Q088", "Q800", "Q202", "Q187", "Q211", "Q213", "Q215", "Q230", "Q546", "Q246", "Q249", "Q261", "Q633", "Q636", "Q389", "Q655", "Q224", "Q291", "Q553", "Q277", "Q312", "Q346", "Q358", "Q664", "Q811", "Q403", "Q541", "Q542", "Q723", "Q749", "C19", "C21", "C24", "C26", "C40", "Q744", "Q741", "Q197", "Q676", "Q545", "Q655", "Q732", "Q750"]};
 const key = "ios-prep-progress-v1";
 const blank = () => Object.fromEntries(Object.keys(plans).map(n => [n, Array(Number(n)).fill(null)]));
 let saved = {version:1, plan:"30", marks:blank()};
@@ -733,6 +743,8 @@ function render() {
   const review=marks.filter(m=>m!==null && m!==3).length;
   const i=saved.day;
   $("plan").value=n;
+  $("welcome").hidden=marks.some(x=>x!==null);
+  $("shortlist").hidden=!$("welcome").hidden;
   $("summary").textContent=done+" of "+n+" done"+(review?" · "+review+" to review":"");
   $("meter").max=Number(n);
   $("meter").value=done;
@@ -742,6 +754,8 @@ function render() {
   if (done===marks.length) $("day").add(new Option("Plan complete","-1"));
   marks.forEach((m,j)=>$("day").add(new Option("Day "+(j+1)+(m===null?"":" · "+label(m)),String(j))));
   $("day").value=String(i);
+  $("drill").hidden=i===-1;
+  if(i>=0) $("drill").href="questions.html#"+related[n][i];
   $("actions").hidden=$("lesson").hidden=i===-1;
   if (i===-1) {
     $("title").textContent="All "+n+" days complete";
@@ -783,29 +797,41 @@ $("day").onchange=()=>{ resetUndo(); saved.day=Number($("day").value); resume();
 $("backup").onclick=()=>{
   const a=document.createElement("a");
   a.download="ios-study-progress.json";
-  let questions;
-  try {questions=localStorage.getItem(questionKey) || undefined;} catch {warning()}
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({...saved,questions})],{type:"application/json"}));
+  let recall;
+  try {recall=Recall.read()} catch {warning(); $("notice").textContent="Only the daily plan could be backed up."; }
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({...saved,recall})],{type:"application/json"}));
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("restore").onclick=()=>$("file").click();
 $("file").onchange=async()=>{
   try {
     const f=$("file").files[0];
-    if (!f || f.size>10000) throw Error();
+    if (!f || f.size>100000) throw Error();
     const data=JSON.parse(await f.text());
-    if (!valid(data) || (data.questions!==undefined && (typeof data.questions!=="string" || !/^[dr-]{840}$/.test(data.questions)))) throw Error();
-    if (!confirm(data.questions ? "Replace all three plans and question marks with this backup?" : "Replace all three plans? Existing question marks will stay unchanged.")) return;
-    if(data.questions!==undefined){
-      try{localStorage.setItem(questionKey,data.questions)}
-      catch{$("notice").textContent="Storage is blocked. Backup could not be restored.";return}
-    }
+    if (!valid(data)) throw Error();
+    const recall=data.recall!==undefined ? data.recall :
+      data.questions!==undefined ? Recall.legacy(data.questions) : undefined;
+    if(recall!==undefined && !Recall.validate(recall)) throw Error();
+    if(!confirm(recall ? "Replace daily plans and question progress with this backup?" : "Replace daily plans only?")) return;
+    if(recall) Recall.write(recall);
+    reviewCount();
     saved={version:1,plan:data.plan,marks:Object.fromEntries(Object.keys(plans).map(n=>[n,data.marks[n]]))};
     resetUndo(); saved.day=data.day; resume();
     $("notice").textContent="Backup restored.";
   } catch { $("notice").textContent="Invalid backup. Your results are unchanged."; }
   finally { $("file").value=""; }
 };
+function reviewCount(){
+  try{
+    const memory=Recall.read();
+    const due=Recall.ids.filter(id=>Recall.due(memory,id)).length;
+    $("reviewLine").hidden=!due;
+    $("reviewLink").textContent=due+" questions due for review";
+  }catch{warning()}
+}
+window.addEventListener("pageshow",reviewCount);
+window.addEventListener("storage",reviewCount);
+reviewCount();
 resume();
 </script>
 </html>

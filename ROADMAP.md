@@ -11,6 +11,10 @@
 | Staff | [Who owns cross-platform consistency?](guides/order-tracking-interview.md#staff) | [Shared contracts](guides/scale.md#align-platforms-without-copying-screens) |
 | Principal | [Should we fund a shared platform?](guides/order-tracking-interview.md#principal) | [Compare system constraints](guides/design.md) |
 
+## Practice for the round you face
+
+Use the [Top 50](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#top50) to find gaps under time pressure. For a coding round, [recognize the pattern](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#patterns) or [build one feature](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#labs). For a senior interview, [defend a rollout decision](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#design). Then [run a timed mock](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#mocks) and repeat the weakest part.
+
 ## Choose your time budget
 
 - **[7-day revision](7-DAYS.md)** if you know the basics and have an interview soon.

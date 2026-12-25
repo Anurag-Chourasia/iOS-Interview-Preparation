@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>iOS practice rounds · Mock interviews and coding labs</title>
+<meta name="description" content="Try seven timed mock interviews, eight Swift coding assignments, twelve algorithm patterns and four senior design cases.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="iOS practice rounds · Mock interviews and coding labs">
+<meta property="og:description" content="Try seven timed mock interviews, eight Swift coding assignments, twelve algorithm patterns and four senior design cases.">
+<meta property="og:url" content="https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html">
+<link rel="canonical" href="https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html">
+<meta name="description" content="Start with 50 essentials. Search Swift, UIKit, concurrency, SwiftUI and system design. Answer follow-ups and schedule your next review.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Practice rounds · iOS interviews">
+<meta property="og:description" content="Start with 50 essentials. Search Swift, UIKit, concurrency, SwiftUI and system design. Answer follow-ups and schedule your next review.">
+<meta property="og:url" content="https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html">
+<link rel="canonical" href="https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fa;color:#112b45;font:1rem/1.55 system-ui,sans-serif}
+main{max-width:48rem;margin:auto;padding:1rem;overflow-wrap:anywhere}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+h1{font-size:clamp(1.5rem,5vw,2rem);letter-spacing:-.04em;line-height:1.2;margin:1rem 0 .5rem}
+h2{font-size:1.15rem;line-height:1.3;margin:1.6rem 0 .65rem}
+a{color:#164f95;text-underline-offset:.2em}
+input,select,button{padding:.6rem;color:inherit;background:white;font:inherit;max-width:100%;min-height:44px;border:1px solid #97acc0;border-radius:.65rem}
+input{width:100%;margin:.6rem 0}
+select{min-width:0;flex:1}
+button,select,summary{cursor:pointer}
+button[aria-pressed=true]{background:#135649;color:white}
+details{background:white;border:1px solid #d2dde9;border-radius:.8rem;margin:.5rem 0;scroll-margin:1rem}
+details[open]{border-color:#8faeca}
+summary{padding:.9rem;font-weight:620}
+summary span{color:#486174;font-size:.85rem;font-variant-numeric:tabular-nums;margin-right:.45rem}
+details[data-state=d] summary span::after{content:" ✓";color:#145849}
+details[data-state=r] summary span::after{content:" ↻";color:#8d4b12}
+.answer{padding:0 1rem 1rem}
+.answer>p:first-child{margin-top:0}
+aside{background:#eef6f4;border-radius:.5rem;padding:.85rem;margin:.6rem 0}
+pre,.wide{overflow:auto}
+pre{background:#112b45;color:#f8fbff;padding:1rem;font-size:.9rem;border-radius:.65rem}
+table{border-collapse:collapse;min-width:28rem}
+td,th{border:1px solid #b6c9d8;padding:.5rem;text-align:left}
+:focus-visible{outline:3px solid #bd5400;outline-offset:3px}
+small,#count{color:#435b71}
+#notice{color:#814008}
+#top{position:fixed;right:1rem;bottom:1rem;background:white;border:1px solid #bccddd;border-radius:2rem;padding:.6rem 1rem}
+[hidden]{display:none}
+footer{margin-bottom:5rem}
+article>details .follow{background:#f7f9fc}
+.stats{margin:.25rem 0;color:#33586a}
+.when{display:block;margin-top:.5rem}
+#more{padding:.45rem 0}
+#filters{background:transparent;border:none}
+#filters select{flex:1 1 11rem}
+#daily,#top50{font-size:.92rem}
+#topic{flex:2}
+@media(max-width:520px){#topic{flex-basis:100%}#status{min-width:10rem}}
+</style>
+
+<style>
+label{display:block;padding:.45rem 0}
+input[type=checkbox]{width:1.2rem;min-height:0;height:1.2rem;vertical-align:middle}
+fieldset{border:1px solid #9caec0;border-radius:.7rem;min-width:0;margin:1rem 0}
+output{font-weight:bold}
+section{margin:1.4rem 0}
+h2{font-size:1.4rem}
+summary{line-height:1.4}
+details[open]>summary{color:#155950}
+details[open]{scroll-margin:1rem}
+footer{margin:2rem 0}
+</style>
+<main id="start">
+<nav><a href="./">← Daily practice</a><a href="questions.html">Question bank</a></nav>
+<h1>Practice rounds</h1>
+<p>Pick one round. Answer without notes. Reveal the change halfway through, then check your reasoning. Timers and scores reset when you reload.</p>
+<nav class="links"><a href="#mocks">Mock interviews</a><a href="#labs">Build a feature</a><a href="#patterns">DSA patterns</a><a href="#design">Senior &amp; staff</a><a href="#modern">Modern Swift</a></nav>
+<section id="mocks"><h2>Seven mock interviews</h2>
+<p>Use the checklist after you finish. At 0–2, rebuild the missing steps with the lesson. At 3–4, repeat the weakest part with a new input. At 5, defend another implementation. These are rehearsal scores, not hiring predictions.</p>
+<details id="round1"><summary>1. Swift fundamentals · 30 min</summary><div class="answer"><div class="row"><button data-seconds="1800">Start 30 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>A saved basket changes when the live basket’s class-based address is edited. Predict both outputs, draw ownership and show a safe snapshot.</p><details><summary>Halfway · change the constraint</summary><div class="answer">Would making the array or basket a let constant solve it? What if the address must stay shared but the displayed receipt must remain frozen?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>An array copy may share storage and its elements can still reference the same address. Copy the required display fields into immutable receipt values at confirmation. Keep a separate live reference for the editor.</p><p><strong>Common mistake.</strong> A weak address can disappear. It does not make a historical snapshot.</p><a href="questions.html#Q001">Q001 · Value and reference semantics</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw both references</label><label><input type="checkbox"> Predict original and copied output</label><label><input type="checkbox"> Explain copy-on-write</label><label><input type="checkbox"> Build a frozen receipt</label><label><input type="checkbox"> Test a later address edit</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round2"><summary>2. Memory and concurrency · 30 min</summary><div class="answer"><div class="row"><button data-seconds="1800">Start 30 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>The controller owns a task that reads an endless event feed. The view disappears, yet its owner and network connection remain. Draw the chain and propose a shutdown path.</p><details><summary>Halfway · change the constraint</summary><div class="answer">What if the task starts with weak self but unwraps it before the endless loop? What if the feed ignores cancellation?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>An unwrapped strong reference can survive a suspension. Capture only the source, bind the owner briefly per event, cancel at the lifecycle boundary and close producer resources through termination handling. Inspect both released objects and stopped callbacks.</p><p><strong>Common mistake.</strong> Relying on deinit to cancel work that is itself retaining the owner can prevent cleanup.</p><a href="questions.html#Q052">Q052 · Closure capture lists</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw the retention path</label><label><input type="checkbox"> Explain suspension lifetime</label><label><input type="checkbox"> Name the shutdown owner</label><label><input type="checkbox"> Handle a noncooperative source</label><label><input type="checkbox"> Propose a repeatable release test</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round3"><summary>3. UIKit and SwiftUI · 30 min</summary><div class="answer"><div class="row"><button data-seconds="1800">Start 30 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>An order list displays an old image after rapid scrolling. Diagnose the UIKit path and recreate the same failure using unstable SwiftUI identity.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The visible item changes from A to B and back to A with a new photo. Why does checking the order ID fail?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>Treat each request as a separate generation. Include asset revision and size in cache identity. Reconfigure reused cells fully, give SwiftUI rows stable domain IDs and reject results from obsolete requests.</p><p><strong>Common mistake.</strong> An index path or a fresh UUID on every redraw can attach results to the wrong lifetime.</p><a href="questions.html#Q107">Q107 · Cell reuse</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Trace A B A</label><label><input type="checkbox"> Separate item and request identity</label><label><input type="checkbox"> Handle reuse</label><label><input type="checkbox"> Connect SwiftUI task lifetime</label><label><input type="checkbox"> Test reversed completions</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round4"><summary>4. Live Swift coding · 45 min</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>For [4,1,4,2,5] and width 3, return each maximum. Clarify invalid widths. Code a baseline and an optimized approach. Reserve five minutes for testing.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The interviewer requests the newest maximum’s index on ties. What should happen when all values are equal?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>Results are [4,4,5]. Keep decreasing candidates by index, expire out-of-window indices and remove older equal values for newest-wins behavior. For [7,7,7] and width 2 the indices are [1,2]. Each candidate enters and exits at most once.</p><p><strong>Common mistake.</strong> A repeated Array.removeFirst operation can reintroduce linear shifting. Use an efficient deque or a bounded buffer.</p><a href="questions.html#C26">C26 · Sliding Window Maximum</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Define the contract</label><label><input type="checkbox"> Trace equal maxima</label><label><input type="checkbox"> Implement expiry</label><label><input type="checkbox"> Justify amortized cost</label><label><input type="checkbox"> Test widths 1 and n</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round5"><summary>5. Machine coding · 75 min</summary><div class="answer"><div class="row"><button data-seconds="4500">Start 75 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Build a searchable catalog with loading, results, empty and failure states. Simulate latency and show the last requested query. Spend 10 minutes planning, 45 building and 20 demonstrating tests.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The backend ignores cancellation and responds in reverse order. Clear the input while two requests are active.</div></details><details><summary>Compare your answer</summary><div class="answer"><p>Inject a controllable client, debounce before requesting, invalidate old work immediately and publish only matching generations. Clear results and loading together. Make retry issue a new generation for the same text.</p><p><strong>Common mistake.</strong> Sleeping for an assumed response order makes the test nondeterministic.</p><a href="questions.html#Q565">Q565 · Product search</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Build working UI</label><label><input type="checkbox"> Handle all states</label><label><input type="checkbox"> Suppress stale responses</label><label><input type="checkbox"> Demonstrate retry</label><label><input type="checkbox"> Prove reversed completion behavior</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round6"><summary>6. Architecture and system design · 45 min</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Design offline order tracking for two devices with push and polling. Draw the first screen, persisted model, server contract and migration of older clients.</p><details><summary>Halfway · change the constraint</summary><div class="answer">A cancellation arrives after pickup. Another platform cannot adopt revisions this quarter. How will you release safely?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>Use service-owned revisions per order. Keep an unconfirmed local action separate from confirmed state. Reconcile conflicting equal revisions, retain a legacy read path and compare decisions before switching clients.</p><p><strong>Common mistake.</strong> A later arrival time is insufficient evidence of a newer state. A client rollback cannot restore data already overwritten.</p><a href="questions.html#Q546">Q546 · Data synchronization</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Define authority</label><label><input type="checkbox"> Diagram write and read paths</label><label><input type="checkbox"> Handle cancellation and stale events</label><label><input type="checkbox"> Support older clients</label><label><input type="checkbox"> Define rollout and rollback signals</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="round7"><summary>7. Behavioral and leadership · 30 min</summary><div class="answer"><div class="row"><button data-seconds="1800">Start 30 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Describe a real disagreement about releasing a risky change. Identify your responsibility, what another engineer reasonably believed and what evidence changed the outcome.</p><details><summary>Halfway · change the constraint</summary><div class="answer">Your proposed fix increased delivery time. Who paid that cost? Which signal would have made you reverse your recommendation?</div></details><details><summary>Compare your answer</summary><div class="answer"><p>Give a short account of the user impact, feasible options, your own action, the measured result and remaining uncertainty. If the outcome was never measured, state what you could verify. Finish with the practice your team changed.</p><p><strong>Common mistake.</strong> Recounting team activity without your decision or inventing precision makes the answer hard to defend.</p><a href="questions.html#Q676">Q676 · Code review</a></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Give a specific incident</label><label><input type="checkbox"> Represent the alternative fairly</label><label><input type="checkbox"> Own a decision</label><label><input type="checkbox"> Separate evidence from inference</label><label><input type="checkbox"> Name one changed behavior</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+</section><section id="labs"><h2>Eight machine coding assignments</h2>
+<p>Start in an empty SwiftUI app with a screen, a state owner and a fake service. Spend the first five minutes defining the input contract. Build a working slice, then reserve ten minutes for tests and a handover.</p>
+<p><a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/tree/main/Practice">Open the Swift package</a> for the sample screen, model implementations and tests. The references isolate each hard decision. Finish the product UI and changed requirement yourself. Inputs and services are simulated.</p>
+<details id="lab1"><summary>1. Paginated catalog · 60 min</summary><div class="answer"><div class="row"><button data-seconds="3600">Start 60 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Show orders [1,2] then [2,3]. Load only when the previous cursor is available and keep the first occurrence of each ID. Include a visible end state and refresh.</p><details><summary>Halfway · change the constraint</summary><div class="answer">A reply from before refresh arrives after the new first page. The server later repeats the first cursor.</div></details><details><summary>Reference approach · Catalog</summary><div class="answer"><p>Carry a generation and the requested cursor with each response. Reset seen IDs and consumed cursors together. Admit only the expected response. Stop a repeated cursor instead of requesting forever. Add loading and retry UI for a real transport.</p><pre tabindex="0"><code>// One active query generation. A cursor may advance only once.
+public struct Catalog {
+    public private(set) var ids: [Int] = []
+    public private(set) var cursor: String? = &quot;start&quot;
+    public private(set) var generation = UUID()
+    private var consumed: Set&lt;String&gt; = []
+    private var seen: Set&lt;Int&gt; = []
+    public init() {}
+    public mutating func reset() { self = Catalog() }
+    public mutating func receive(_ page: [Int], for token: UUID, at request: String, next: String?) {
+        guard token == generation, request == cursor, consumed.insert(request).inserted else { return }
+        for id in page where seen.insert(id).inserted { ids.append(id) }
+        cursor = next.flatMap { consumed.contains($0) ? nil : $0 }
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> overlappingPages</p></div></details><p><strong>Acceptance checks.</strong> Duplicate order 2 appears once, stale replies are ignored, an empty page can advance and a repeated cursor cannot loop.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab2"><summary>2. Shared image loading · 75 min</summary><div class="answer"><div class="row"><button data-seconds="4500">Start 75 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Show two rows sharing a thumbnail. Inject the loader, coalesce identical in-flight requests and reuse bytes through a cost-limited memory cache. Handle errors and cell reuse.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The first row disappears. The second still needs the download. The same URL now identifies a new revision.</div></details><details><summary>Reference approach · ImagePipeline</summary><div class="answer"><p>Keep the job independent of any one view. Key by account, asset revision and size. Check view identity before publishing. The sample caches bytes. A production photo feed also needs bounded downsampling off the main actor and a decoded-memory budget.</p><pre tabindex="0"><code>// Share in-flight bytes. Keys must include account, asset revision and rendition.
+// The pipeline deliberately lets a shared download finish when one consumer leaves.
+public actor ImagePipeline {
+    private let cache = NSCache&lt;NSString, NSData&gt;()
+    private var active: [String: Task&lt;Data, Error&gt;] = [:]
+    private let admissionLimit: Int
+    public init(budget: Int = 4_000_000) {
+        admissionLimit = max(0, budget)
+        cache.totalCostLimit = admissionLimit
+    }
+    public func bytes(for key: String, load: @escaping @Sendable () async throws -&gt; Data) async throws -&gt; Data {
+        let cacheKey = key as NSString
+        if let cached = cache.object(forKey: cacheKey) { return cached as Data }
+        if let pending = active[key] { return try await pending.value }
+        let job = Task { try await load() }
+        active[key] = job
+        defer { active[key] = nil }
+        let data = try await job.value
+        // NSCache treats its limit as a hint. Skip individually oversized entries.
+        if !data.isEmpty &amp;&amp; data.count &lt;= admissionLimit {
+            cache.setObject(data as NSData, forKey: cacheKey, cost: data.count)
+        }
+        return data
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> sharedImage</p></div></details><p><strong>Acceptance checks.</strong> Two concurrent consumers share one load. Failed loads can retry. A stale response never paints another row. Explain the wasted work when the final consumer leaves.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab3"><summary>3. Debounced search · 60 min</summary><div class="answer"><div class="row"><button data-seconds="3600">Start 60 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Search a fixture after 250 ms of inactivity. Clear on blank input. Render empty, waiting, error and result states. Allow a failed query to retry.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The user types A, B, A. The first A completes last even after cancellation.</div></details><details><summary>Reference approach · Search</summary><div class="answer"><p>Restart the delay on change. Treat request identity as separate from query text. Check the generation after suspension and discard stale errors as well as stale success. Let a controlled test gate release old work last.</p><pre tabindex="0"><code>// Generate a new identity even when the text returns to its previous value.
+@MainActor public final class Search {
+    public private(set) var results: [String] = []
+    public private(set) var failed = false
+    private var ticket = UUID()
+    private var current: Task&lt;Void, Never&gt;?
+    public init() {}
+    @discardableResult
+    public func update(_ text: String, delay: Duration = .milliseconds(250),
+                       fetch: @escaping @Sendable (String) async throws -&gt; [String]) -&gt; Task&lt;Void, Never&gt;? {
+        current?.cancel()
+        ticket = UUID()
+        let request = ticket
+        failed = false
+        results = []
+        guard !text.isEmpty else { current = nil; return nil }
+        let job = Task { [weak self] in
+            do {
+                try await Task.sleep(for: delay)
+                let rows = try await fetch(text)
+                guard self?.ticket == request, !Task.isCancelled else { return }
+                self?.results = rows
+            } catch {
+                guard self?.ticket == request, !Task.isCancelled else { return }
+                self?.failed = true
+            }
+        }
+        current = job
+        return job
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> staleSearch</p></div></details><p><strong>Acceptance checks.</strong> Immediate clearing works, old A never wins, failure remains retryable and tests use deterministic ordering.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab4"><summary>4. Offline expenses · 90 min</summary><div class="answer"><div class="row"><button data-seconds="5400">Start 90 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Save a positive expense in cents and its pending status. Relaunch offline and display the pending entries. Confirm delivery with a stable ID.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The app stops after server acceptance but before local acknowledgment. A later write fails for lack of space.</div></details><details><summary>Reference approach · ExpenseBook</summary><div class="answer"><p>Persist one snapshot with a pending bit, use the ID as a server deduplication key and replace the local copy only after writing succeeds. The tiny demo assumes one writer. Use transactional storage and isolated I/O for larger workloads.</p><pre tabindex="0"><code>// One writer, one currency. Persist intent and acknowledgment state in a single file.
+public struct ExpenseBook: Codable {
+    public struct Entry: Codable {
+        public let cents: Int
+        public var pending: Bool
+    }
+    public private(set) var entries: [UUID: Entry] = [:]
+    public init() {}
+    public mutating func commit(_ id: UUID, cents: Int, to file: URL) throws {
+        guard cents &gt; 0, entries[id] == nil else { return }
+        var copy = self
+        copy.entries[id] = Entry(cents: cents, pending: true)
+        try copy.save(file)
+        self = copy
+    }
+    public mutating func acknowledge(_ id: UUID, to file: URL) throws {
+        guard entries[id]?.pending == true else { return }
+        var copy = self
+        copy.entries[id]?.pending = false
+        try copy.save(file)
+        self = copy
+    }
+    private func save(_ url: URL) throws {
+        try JSONEncoder().encode(self).write(to: url, options: .atomic)
+    }
+    public static func open(_ url: URL) throws -&gt; Self {
+        try JSONDecoder().decode(Self.self, from: Data(contentsOf: url))
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> durableOutbox</p></div></details><p><strong>Acceptance checks.</strong> Restart recovers pending intent. Replaying a confirmed ID cannot charge twice under the server contract. A failed write preserves the previous snapshot.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab5"><summary>5. Cart with injected prices · 60 min</summary><div class="answer"><div class="row"><button data-seconds="3600">Start 60 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Build a quantity editor and derive a one-currency quote from an injected price lookup. A quantity of zero removes a line. Show an unavailable state for missing prices.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The service removes a product during editing. A supplied price multiplied by the quantity exceeds Int.max.</div></details><details><summary>Reference approach · Cart</summary><div class="answer"><p>Resolve all prices at quote time. Use checked arithmetic for line amounts and totals. Reject unavailable or invalid prices. Ask the service for a final quote before payment and confirm material changes.</p><pre tabindex="0"><code>// Authoritative price lookup is injected. A missing price invalidates the quote.
+public struct Cart {
+    public private(set) var quantities: [String: Int] = [:]
+    public init() {}
+    public mutating func set(_ id: String, quantity: Int) {
+        quantities[id] = quantity &gt; 0 ? quantity : nil
+    }
+    public func total(price: (String) -&gt; Int?) -&gt; Int? {
+        var sum = 0
+        for (id, count) in quantities {
+            guard let unit = price(id), unit &gt;= 0 else { return nil }
+            let product = count.multipliedReportingOverflow(by: unit)
+            let addition = sum.addingReportingOverflow(product.partialValue)
+            guard !product.overflow, !addition.overflow else { return nil }
+            sum = addition.partialValue
+        }
+        return sum
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> quote</p></div></details><p><strong>Acceptance checks.</strong> A free product differs from a missing price. Removal, overflow, changed prices and a multi-item total each have a test.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab6"><summary>6. Chat after reconnect · 75 min</summary><div class="answer"><div class="row"><button data-seconds="4500">Start 75 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Build a one-room timeline from a stream of messages with stable IDs, sequence numbers and edit revisions. Deduplicate and display the highest contiguous received sequence.</p><details><summary>Halfway · change the constraint</summary><div class="answer">Message 2 arrives before 1. A stale edit arrives after the latest version. A reconnect repeats both messages.</div></details><details><summary>Reference approach · Room</summary><div class="answer"><p>Keep one record per ID, reject sequence collisions and older edits, then sort for display. Resume from the last contiguous sequence. This contract assumes dense numbering. For filtered events use a server-provided resume token.</p><pre tabindex="0"><code>// Sequence numbers are positive, unique per room and dense from one.
+// Higher revisions may edit text but cannot move a message.
+public struct Room {
+    public struct Message: Equatable {
+        public let id: String
+        public let sequence: Int
+        public let revision: Int
+        public let text: String
+        public init(_ id: String, _ sequence: Int, _ revision: Int, _ text: String) {
+            self.id = id
+            self.sequence = sequence
+            self.revision = revision
+            self.text = text
+        }
+    }
+    private var items: [String: Message] = [:]
+    private var owner: [Int: String] = [:]
+    public init() {}
+    public var timeline: [Message] { items.values.sorted { $0.sequence &lt; $1.sequence } }
+    public var caughtUpThrough: Int {
+        var last = 0
+        for message in timeline {
+            guard message.sequence == last + 1 else { break }
+            last = message.sequence
+        }
+        return last
+    }
+    @discardableResult public mutating func merge(_ message: Message) -&gt; Bool {
+        guard message.sequence &gt; 0, message.revision &gt;= 0 else { return false }
+        if let id = owner[message.sequence], id != message.id { return false }
+        if let old = items[message.id] {
+            guard old.sequence == message.sequence, old.revision &lt; message.revision else { return false }
+        }
+        items[message.id] = message
+        owner[message.sequence] = message.id
+        return true
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> messageGaps</p></div></details><p><strong>Acceptance checks.</strong> A gap remains visible until filled. Replayed IDs never duplicate rows. A late edit cannot restore old text. Explain when repeated sorting gets expensive.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab7"><summary>7. One refresh across requests · 75 min</summary><div class="answer"><div class="row"><button data-seconds="4500">Start 75 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Make parallel simulated requests share one credential renewal. Sign out while renewal is running and keep the signed-out state visible. Use fictional values only.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The old provider returns a valid-looking result after cancellation. An old screen tries to request access again.</div></details><details><summary>Reference approach · Session</summary><div class="answer"><p>Isolate access in an actor, share a pending task and invalidate the session generation at logout. Reject late credentials and future calls on that retired session. Use a fresh session on sign-in. A real service must separately check expiry, server revocation and protected credential storage.</p><pre tabindex="0"><code>// Simulated credentials only. Logout invalidates every suspended waiter.
+public actor Session {
+    public enum Failure: Error { case signedOut }
+    private var generation = UUID()
+    private var signedIn = true
+    private var token: String?
+    private var refresh: Task&lt;String, Error&gt;?
+    public init() {}
+    public func logout() {
+        generation = UUID()
+        signedIn = false
+        token = nil
+        refresh?.cancel()
+        refresh = nil
+    }
+    public func access(renew: @escaping @Sendable () async throws -&gt; String) async throws -&gt; String {
+        guard signedIn else { throw Failure.signedOut }
+        if let token { return token }
+        let start = generation
+        let job: Task&lt;String, Error&gt;
+        let created = refresh == nil
+        if let pending = refresh { job = pending }
+        else {
+            job = Task { try await renew() }
+            refresh = job
+        }
+        defer { if created &amp;&amp; start == generation { refresh = nil } }
+        let result = try await job.value
+        guard signedIn, start == generation else { throw Failure.signedOut }
+        token = result
+        return result
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> logoutDuringRefresh</p></div></details><p><strong>Acceptance checks.</strong> Concurrent callers share one renewal. Failure permits another attempt. Logout cannot be undone by a late callback. No credential appears in logs.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="lab8"><summary>8. Accessible checkout · 60 min</summary><div class="answer"><div class="row"><button data-seconds="3600">Start 60 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Display a GBP amount, make confirmation accessible and prevent repeated submission. Show waiting, success and retryable failure. Test a long translation at an accessibility text size.</p><details><summary>Halfway · change the constraint</summary><div class="answer">The device region changes. The customer double taps, then the request times out with no confirmed result.</div></details><details><summary>Reference approach · Checkout</summary><div class="answer"><p>Keep the transaction currency fixed while formatting for locale. Derive spoken and visual amounts from the same value. Disable repeat confirmation. The sample handles definite outcomes. Add an unknown state and reconcile by attempt ID before retrying uncertain results.</p><pre tabindex="0"><code>// Keep the visible and spoken amount derived from one decimal quantity.
+public struct Checkout {
+    public enum State { case ready, submitting, failed, accepted }
+    public private(set) var state: State = .ready
+    public let amount: Decimal
+    public init(amount: Decimal) { self.amount = amount }
+    public func formatted(locale: Locale) -&gt; String {
+        amount.formatted(.currency(code: &quot;GBP&quot;).locale(locale))
+    }
+    public mutating func begin() -&gt; Bool {
+        guard amount &gt; 0, state == .ready || state == .failed else { return false }
+        state = .submitting
+        return true
+    }
+    public mutating func finish(accepted: Bool) {
+        guard state == .submitting else { return }
+        state = accepted ? .accepted : .failed
+    }
+}</code></pre><p><strong>Test in LabsTests.swift.</strong> accessibleCheckout</p></div></details><p><strong>Acceptance checks.</strong> Listen with VoiceOver, verify the full amount and unit, check focus after failure and demonstrate one submission despite repeated taps.</p><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Show a working interaction</label><label><input type="checkbox"> Explain who owns state</label><label><input type="checkbox"> Handle the changed constraint</label><label><input type="checkbox"> Demonstrate a failure test</label><label><input type="checkbox"> Defend one trade-off</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+</section><section id="patterns"><h2>Choose a DSA pattern</h2><p>Start with the signal in the prompt. Trace the simplest solution before optimizing. Try the linked exercises in order. State whether you are counting auxiliary space, output space or both.</p>
+<details id="pattern1"><summary>1. Cost and constraints</summary><div class="answer"><p>Does doubling the input roughly double the work or quadruple it?</p><p><strong>Baseline.</strong> Compare every pair of n IDs. Even without self-pairs that takes n(n−1)/2 comparisons. For 1,000 items that is 499,500 comparisons.</p><p><strong>Trace it.</strong> Scan 4, 6, 4 with a seen set. Insert 4 then 6. The second 4 ends the scan. Expected O(n) time and O(n) extra space. For a single trade, keep only the lowest earlier price and best profit, using O(1) extra space.</p><p><strong>Where it breaks.</strong> A strict memory bound may favor sorting and scanning if reordering is allowed. Count output memory separately. Swift Array.removeFirst() shifts elements, so a queue built that way can turn a linear scan quadratic.</p><p><a href="questions.html#C03">C03 · Contains Duplicate</a><br><a href="questions.html#C02">C02 · Best Time to Buy and Sell Stock</a></p></div></details>
+<details id="pattern2"><summary>2. Hashing and complements</summary><div class="answer"><p>Does the next answer depend on whether a matching item appeared before?</p><p><strong>Baseline.</strong> Two loops try every pair in O(n²). For grouping strings, repeatedly sorting and comparing every pair repeats work.</p><p><strong>Trace it.</strong> With target 10, read 3 then 7. Look for 7 before storing 3. Next look for 3 and return both indices. Expected O(n) time and space. Anagrams need a stable signature, such as sorted characters, which costs O(k log k) per k-character word under bounded character costs.</p><p><strong>Where it breaks.</strong> Inserting before looking up allows a lone 5 to match itself. Define case and normalization rules for text before hashing.</p><p><a href="questions.html#C01">C01 · Two Sum</a><br><a href="questions.html#C14">C14 · Group Anagrams</a><br><a href="questions.html#C16">C16 · Valid Anagram</a></p><details><summary>Break Two Sum with one element</summary><div class="answer"><pre tabindex="0"><code>@Test func brokenThenFixed() {
+    let values = [5]
+    func pairExists(storeFirst: Bool) -&gt; Bool {
+        var seen = Set&lt;Int&gt;()
+        for value in values {
+            if storeFirst { seen.insert(value) }
+            if seen.contains(10 - value) { return true }
+            seen.insert(value)
+        }
+        return false
+    }
+    #expect(pairExists(storeFirst: true)) // Wrong answer reproduced on purpose.
+    #expect(!pairExists(storeFirst: false))
+}</code></pre></div></details></div></details>
+<details id="pattern3"><summary>3. Two pointers</summary><div class="answer"><p>Can ordering or a boundary rule prove that a candidate can be discarded?</p><p><strong>Baseline.</strong> Enumerating all container pairs is quadratic. Fixing three indices for a triplet is cubic.</p><p><strong>Trace it.</strong> With heights 2, 8, 4, start at the ends. Area is 4. Moving the taller side cannot improve a width of 2 capped by height 2. Move the shorter side and test 8 with 4. O(n) time and constant working space. For sorted triplets fix one value then use two pointers on the suffix, O(n²) overall.</p><p><strong>Where it breaks.</strong> Without an ordering or dominance argument, moving a pointer may skip the optimum. Preserve original indices if the caller needs them.</p><p><a href="questions.html#C12">C12 · Valid Palindrome</a><br><a href="questions.html#C07">C07 · Container With Most Water</a><br><a href="questions.html#C06">C06 · 3Sum</a><br><a href="questions.html#C08">C08 · Trapping Rain Water</a><br><a href="questions.html#C11">C11 · Reverse String</a><br><a href="questions.html#C30">C30 · Merge Two Sorted Lists</a></p></div></details>
+<details id="pattern4"><summary>4. Windows and queues</summary><div class="answer"><p>Do consecutive elements enter at one end and leave at the other?</p><p><strong>Baseline.</strong> Checking every range repeats nearly all work. Rescanning a maximum for every width k costs O(nk).</p><p><strong>Trace it.</strong> For abba, grow to ab. The second b pushes the left boundary past the first b. The final a must never drag it backward. Keep last positions for expected O(n) time. For rolling maxima keep decreasing candidates by index. Each enters and leaves once, O(n) time and O(k) live candidates.</p><p><strong>Where it breaks.</strong> Shrinking a sum whenever it exceeds a target assumes suitable monotonicity. With 5 and −3, discarding 5 early loses a total of 2.</p><p><a href="questions.html#C13">C13 · Longest Substring Without Repeating Characters</a><br><a href="questions.html#C15">C15 · Minimum Window Substring</a><br><a href="questions.html#C27">C27 · Moving Average from Data Stream</a><br><a href="questions.html#C26">C26 · Sliding Window Maximum</a></p></div></details>
+<details id="pattern5"><summary>5. Binary search</summary><div class="answer"><p>Can a yes/no predicate change just once across the search space?</p><p><strong>Baseline.</strong> A scan for the first eligible price checks up to n values.</p><p><strong>Trace it.</strong> In 1, 4, 4, 8 find the first value at least 4. Search [0,4). Index 2 qualifies, so keep it as the upper bound. Index 1 qualifies. Index 0 fails. The answer is 1. O(log n) on a random-access array. For increasing subsequences, replace the first eligible tail for each value, O(n log n).</p><p><strong>Where it breaks.</strong> An equality hit need not be the leftmost answer. An unsorted predicate cannot justify discarding half the range.</p><p><a href="questions.html#C25">C25 · Binary Search</a><br><a href="questions.html#C39">C39 · Longest Increasing Subsequence</a></p></div></details>
+<details id="pattern6"><summary>6. Sorting and intervals</summary><div class="answer"><p>Can reordering make all interactions local?</p><p><strong>Baseline.</strong> Repeatedly combining arbitrary overlapping pairs can revisit the whole list after each merge.</p><p><strong>Trace it.</strong> Sort [5,7], [1,3], [2,6] by start. Extend [1,3] to [1,6], then to [1,7]. O(n log n) time for sorting plus a linear scan. Rotation is different. For [1,2,3] shifted right once, preserve order within each block and move the last block first.</p><p><strong>Where it breaks.</strong> Closed intervals that share an endpoint overlap. Half-open bookings may touch without colliding. State the endpoint contract first.</p><p><a href="questions.html#C09">C09 · Merge Intervals</a><br><a href="questions.html#C10">C10 · Rotate Array</a></p></div></details>
+<details id="pattern7"><summary>7. Stacks and links</summary><div class="answer"><p>Does the most recent unfinished item matter, or can a pointer revisit itself?</p><p><strong>Baseline.</strong> Repeatedly removing adjacent bracket pairs can cost O(n²). A set of visited nodes detects cycles with O(n) space.</p><p><strong>Trace it.</strong> For ([)] the first closing parenthesis disagrees with the top bracket. Reject immediately. A stack costs O(n) time and O(depth) space. For A → B → C → B, slow and fast pointers meet at C. Restart one at A and both reach B in one move. O(n) time, O(1) space.</p><p><strong>Where it breaks.</strong> Equal node values do not imply shared identity. For subtraction, pop the right operand before the left. Keep duplicate minima when updating a minimum stack.</p><p><a href="questions.html#C17">C17 · Valid Parentheses</a><br><a href="questions.html#C28">C28 · Min Stack</a><br><a href="questions.html#C29">C29 · Evaluate Reverse Polish Notation</a><br><a href="questions.html#C18">C18 · Reverse Linked List</a><br><a href="questions.html#C19">C19 · Linked List Cycle</a><br><a href="questions.html#C31">C31 · Linked List Cycle II</a></p></div></details>
+<details id="pattern8"><summary>8. Breadth-first and depth-first traversal</summary><div class="answer"><p>Do you need the fewest unweighted hops, a whole connected region or prerequisite order?</p><p><strong>Baseline.</strong> Restarting from each cell without remembering visits recounts islands. Recursive traversal without a visited set can loop on graphs.</p><p><strong>Trace it.</strong> A points to B and C, both point to D. Breadth-first search queues B and C, then D once. Mark on enqueue. Depth-first search can visit A, B, D, C. Both cost O(V + E) with adjacency lists and O(V) extra storage. For prerequisites, remove zero-indegree nodes and count processed vertices.</p><p><strong>Where it breaks.</strong> Breadth-first search alone does not minimize unequal edge costs. Deep recursion can exhaust the stack. Register a graph clone before following cyclic edges.</p><p><a href="questions.html#C20">C20 · Maximum Depth of Binary Tree</a><br><a href="questions.html#C32">C32 · Binary Tree Inorder Traversal</a><br><a href="questions.html#C33">C33 · Binary Tree Level Order Traversal</a><br><a href="questions.html#C21">C21 · Number of Islands</a><br><a href="questions.html#C34">C34 · Clone Graph</a><br><a href="questions.html#C35">C35 · Course Schedule</a></p></div></details>
+<details id="pattern9"><summary>9. Recursion and backtracking</summary><div class="answer"><p>Must you enumerate all valid choices rather than find one optimum?</p><p><strong>Baseline.</strong> Generating every length-n sequence and filtering repeats explores nⁿ candidates for n distinct items.</p><p><strong>Trace it.</strong> For A and B, excluding and including each produces empty, B, A and AB. Restore the path after each branch. Materializing all subsets costs O(n·2ⁿ) time. Permutations of n distinct items produce n! results and O(n·n!) output work.</p><p><strong>Where it breaks.</strong> For repeated values, distinguish positions from unique value sequences. Skip equivalent sibling choices when unique outputs are required.</p><p><a href="questions.html#C38">C38 · Subsets</a><br><a href="questions.html#C37">C37 · Permutations</a></p></div></details>
+<details id="pattern10"><summary>10. Dynamic programming</summary><div class="answer"><p>Do multiple decisions reach the same smaller problem?</p><p><strong>Baseline.</strong> Naive recursion for steps recomputes the same suffix. A greedy coin choice fails for 1, 3, 4 and amount 6.</p><p><strong>Trace it.</strong> For the coins, let best[0] be 0. best[3] and best[4] are 1. Reaching 6 through 3 needs two coins while starting with 4 needs three. Minimize over reachable predecessors. O(amount × coin count) time and O(amount) space.</p><p><strong>Where it breaks.</strong> Unlimited reuse differs from a single-use inventory. Update direction matters. If you must reconstruct choices, retain predecessor decisions before compressing storage.</p><p><a href="questions.html#C22">C22 · Climbing Stairs</a><br><a href="questions.html#C23">C23 · House Robber</a><br><a href="questions.html#C24">C24 · Coin Change</a><br><a href="questions.html#C40">C40 · Edit Distance</a><br><a href="questions.html#C05">C05 · Maximum Subarray (Kadane)</a></p></div></details>
+<details id="pattern11"><summary>11. Heaps and top K</summary><div class="answer"><p>Do you need only the best k items out of many candidates?</p><p><strong>Baseline.</strong> Sorting all u distinct entries costs O(u log u) after frequency counting.</p><p><strong>Trace it.</strong> For k=2 and scores 5, 2, 7 keep a min-heap of the two leaders. The root 2 loses to 7, leaving 5 and 7. Updating costs O(log k) per candidate for k greater than one. Count storage remains O(u). The linked exercise uses a different baseline. Compare its ordering and tie policy.</p><p><strong>Where it breaks.</strong> A stream of changing frequencies needs an update strategy. Inserting every revision without discarding obsolete entries can make memory grow without bound.</p><p><a href="questions.html#C36">C36 · Top K Frequent Elements</a></p><details><summary>Run a bounded min-heap for integer scores</summary><div class="answer"><pre tabindex="0"><code>import Testing
+
+// Fixed-size min-heap for a stream of scores. Equal scores occupy separate slots.
+// For distinct error codes, count codes first and add a deterministic tie-breaker.
+private func leaders(_ stream: [Int], k: Int) -&gt; [Int] {
+    guard k &gt; 0 else { return [] }
+    var heap: [Int] = []
+    for score in stream {
+        if heap.count &lt; k {
+            heap.append(score)
+            var child = heap.count - 1
+            while child &gt; 0 {
+                let parent = (child - 1) / 2
+                guard heap[child] &lt; heap[parent] else { break }
+                heap.swapAt(child, parent)
+                child = parent
+            }
+        } else if score &gt; heap[0] {
+            heap[0] = score
+            var parent = 0
+            while 2 * parent + 1 &lt; heap.count {
+                var child = 2 * parent + 1
+                if child + 1 &lt; heap.count &amp;&amp; heap[child + 1] &lt; heap[child] { child += 1 }
+                guard heap[parent] &gt; heap[child] else { break }
+                heap.swapAt(parent, child)
+                parent = child
+            }
+        }
+    }
+    return heap.sorted(by: &gt;)
+}
+
+@Test(arguments: [0, 1, 2, 3, 8])
+func checkAgainstSorting(k: Int) {
+    for stream in [[], [5,2,7], [-3,1,7,7,4,2,-5], [1,2,3,4,5], [6,6,6]] as [[Int]] {
+        #expect(leaders(stream, k: k) == Array(stream.sorted(by: &gt;).prefix(k)))
+    }
+}</code></pre></div></details></div></details>
+<details id="pattern12"><summary>12. Prefix state and bit counts</summary><div class="answer"><p>Can each position be answered by summaries of everything except itself?</p><p><strong>Baseline.</strong> Multiplying all other entries for each index costs O(n²). Dividing by the excluded value fails at zero.</p><p><strong>Trace it.</strong> For 2, 0, 4 the exclusive prefixes are 1, 2, 0. The exclusive suffixes are 0, 4, 1. Multiply position by position to get 0, 8, 0. Use the output plus a rolling suffix, O(n) time. For triples, count each bit modulo three to recover the singleton in O(n) time for fixed-width integers.</p><p><strong>Where it breaks.</strong> Two zeros force all products to zero. Check intermediate overflow even when a final output might fit. Bit counts depend on the exact multiplicity contract.</p><p><a href="questions.html#C04">C04 · Product of Array Except Self</a><br><a href="questions.html#C41">C41 · Single Number II</a></p></div></details>
+</section><section id="design"><h2>Senior and staff design rounds</h2><p>Draw the boundaries first. State who decides, which invariant must hold, what you measure and how to reverse a bad change.</p>
+<details id="design1"><summary>Senior · Migrate order tracking without a flag day</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Half the installed clients persist a status without a revision. A new server response adds sequence numbers, but 1% of records arrive malformed. Design a migration with no destructive downgrade.</p><details><summary>Introduce an incident</summary><div class="answer">An old local cancellation resurfaces after server pickup.</div></details><details><summary>Compare the design and operational plan</summary><div class="answer"><aside>Old store → versioned reader → provisional snapshot → authoritative refresh → revision-aware merge → UI</aside><p>Start with a tolerant reader that labels old values as unconfirmed. Introduce an optional revision field without assigning old records a fictional sequence. Write only confirmed updates into the new path. Preserve rollback-compatible reads while old app versions remain supported.</p><p><strong>Failure analysis.</strong> An old local cancellation resurfaces after server pickup. Separate user intent from confirmed state. Reconcile equal revisions with inconsistent values and never treat an absent revision as newer. Ask the server to adjudicate conflicting actions.</p><p><strong>Release decision.</strong> Shadow the new merge on synthetic playback and a small eligible cohort. Compare decision disagreement, store-open failures, stale views and p95 time to confirmed state against a matched baseline. Pause writes on unexpected data loss. Disable new writes while retaining compatible reads. Rehearse restoring an interrupted migration on copies of each supported schema.</p><p><strong>Pushback.</strong> Who owns the cutover if Android cannot ship? Publish a service-owned compatibility contract with fixtures and named sunset criteria. Let each client migrate independently. Keep the old API until support and measured adoption justify retirement.</p></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw data ownership</label><label><input type="checkbox"> Explain a rejected design</label><label><input type="checkbox"> Protect mixed client versions</label><label><input type="checkbox"> Define an observable stop condition</label><label><input type="checkbox"> Assign recovery and follow-up ownership</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="design2"><summary>Senior · Investigate a scroll regression</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>A product list looks smooth on the newest phone but older devices hitch after the image pipeline changes. The team proposes doubling cache size. Decide whether to ship.</p><details><summary>Introduce an incident</summary><div class="answer">A 3000 × 2000 four-byte-per-pixel buffer uses about 24 MB before overhead.</div></details><details><summary>Compare the design and operational plan</summary><div class="answer"><aside>Signpost request → decode → cache admission → cell configuration → first displayed frame</aside><p>Segment by device and build. Compare warm and cold traces on identical fixtures. Use Time Profiler for CPU stacks, Allocations for live image growth and animation traces for frame deadlines. Compare an experiment with bounded decoding against the larger cache.</p><p><strong>Failure analysis.</strong> A 3000 × 2000 four-byte-per-pixel buffer uses about 24 MB before overhead. Eight overlapping buffers approach 192 MB. If the actual target is 300 × 200 pixels, one decoded target is about 0.24 MB. Downsample during decode and bound concurrency before adding retained memory.</p><p><strong>Release decision.</strong> Compare p95 hitch duration, peak footprint, termination signals and image latency per segment. A lower median does not excuse regressions on constrained devices. Roll back the decoder independently from the cache and retain request identity checks. Use field reports to guide a local reproduction.</p><p><strong>Pushback.</strong> What if high cache reuse reduces CPU but increases terminations? Set a memory guardrail per device group. Prefer eviction of reproducible content and shrink speculative work before degrading visible rows.</p></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw data ownership</label><label><input type="checkbox"> Explain a rejected design</label><label><input type="checkbox"> Protect mixed client versions</label><label><input type="checkbox"> Define an observable stop condition</label><label><input type="checkbox"> Assign recovery and follow-up ownership</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="design3"><summary>Staff · Should three teams share a sync engine?</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>Orders, chat and payments repeat retry logic. Product wants one shared state machine. Identify the common contract, risky abstractions and who supports incidents.</p><details><summary>Introduce an incident</summary><div class="answer">A library upgrade changes retry defaults.</div></details><details><summary>Compare the design and operational plan</summary><div class="answer"><aside>Feature policy → typed command → durable outbox → transport → authoritative acknowledgment → feature reconciliation</aside><p>Share mechanics such as correlation IDs, scheduling, bounded backoff and sanitized telemetry. Keep business semantics separate. Chat can merge repeated messages by ID. An ambiguous charge must be reconciled before another attempt. Compare a library, service contract and independent adapters before funding a platform.</p><p><strong>Failure analysis.</strong> A library upgrade changes retry defaults. Older binaries keep previous behavior. Require the service to support mixed versions and enforce idempotency for eligible writes. Pilot a noncritical path first. Keep the payments adapter independent until its failure matrix passes.</p><p><strong>Release decision.</strong> Name an owning team, support obligations and compatibility window. Track integration time, retry amplification, unresolved attempts and duplicated effects. Stop expansion on an unexplained duplicate. Let teams switch back to their previous transport without losing pending commands. Revisit investment if support cost exceeds avoided duplicate maintenance.</p><p><strong>Pushback.</strong> What if the shared module increases build times? Compare dependency graphs and clean and incremental timings. Split stable interfaces from optional implementation targets. Define a measurable exit criterion before migrating the next team.</p></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw data ownership</label><label><input type="checkbox"> Explain a rejected design</label><label><input type="checkbox"> Protect mixed client versions</label><label><input type="checkbox"> Define an observable stop condition</label><label><input type="checkbox"> Assign recovery and follow-up ownership</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+<details id="design4"><summary>Staff · Run a release incident across platforms</summary><div class="answer"><div class="row"><button data-seconds="2700">Start 45 min</button><output role="timer" aria-label="Time left"></output><button hidden class="reset">Reset</button></div><p>After a staged launch, support reports duplicate receipts. The service shows a stable total charge count. Decide what to stop, which evidence to gather and how to communicate uncertainty.</p><details><summary>Introduce an incident</summary><div class="answer">A callback is delivered twice and one client retries after timeout.</div></details><details><summary>Compare the design and operational plan</summary><div class="answer"><aside>Client attempt ID → provider operation → ledger entry → notification event → rendered receipt</aside><p>Separate display duplication from repeated financial effects. Correlate synthetic or authorized redacted traces across services. Compare per-attempt outcomes, client versions and missing telemetry. Assign an incident lead and separate owners for mitigation, data reconciliation and support communication.</p><p><strong>Failure analysis.</strong> A callback is delivered twice and one client retries after timeout. Evaluate independently whether the provider executed twice and whether the ledger posted twice. Stop the unsafe retry path without hiding confirmed history. Do not issue a compensating operation until authoritative reconciliation identifies the obligation.</p><p><strong>Release decision.</strong> Pause expansion and isolate affected capabilities. Monitor duplicate ledger entries, unresolved attempts, notification duplication and time to recovery. Publish a status update distinguishing confirmed effects from open questions. Require replay tests, a recovery owner and a monitored rollout before reopening.</p><p><strong>Pushback.</strong> How would you challenge a request to rewrite everything? Compare a minimal idempotency repair, targeted rollback and longer-term platform work against time to containment, financial exposure and compatibility. Preserve evidence and schedule an independent post-incident review.</p></div></details><fieldset><legend>One point for each thing you demonstrated</legend><label><input type="checkbox"> Draw data ownership</label><label><input type="checkbox"> Explain a rejected design</label><label><input type="checkbox"> Protect mixed client versions</label><label><input type="checkbox"> Define an observable stop condition</label><label><input type="checkbox"> Assign recovery and follow-up ownership</label><output aria-live="polite">0 / 5</output></fieldset></div></details>
+</section><section id="modern"><h2>Modern Swift and iOS</h2><p>Use Swift 6.2 or later and an iOS 17+ target for the practice package. Check language mode and default actor isolation separately. Test excerpts share the imports and helpers in the <a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/tree/main/Practice">package</a>.</p>
+<details id="lesson1"><summary>Transfer ownership safely</summary><div class="answer"><p>Remove the capture list in immutableSnapshot and try reading the original mutable draft after transferOnce sends it. Explain both diagnostics. Restore the snapshot and exclusive transfer. Compare waiting on a low-priority blocked dependency with awaiting structured children.</p><p><a href="questions.html#Q800">Q800 · Swift 6 strict concurrency</a><br><a href="questions.html#Q801">Q801 · Sendable</a><br><a href="questions.html#Q802">Q802 · @Sendable</a><br><a href="questions.html#Q803">Q803 · nonisolated</a><br><a href="questions.html#Q804">Q804 · @concurrent</a><br><a href="questions.html#Q805">Q805 · Priority inversion</a><br><a href="questions.html#Q806">Q806 · Async let and task groups</a><br><a href="questions.html#Q807">Q807 · Sending values</a></p><pre tabindex="0"><code>import Foundation
+import SwiftData
+import Testing
+import Observation
+
+private struct Receipt: Sendable {
+    let cents: Int
+}
+
+@concurrent private func double(_ receipt: Receipt) async -&gt; Int {
+    // The fixture bounds cents so doubling fits in Int.
+    receipt.cents * 2
+}
+
+@Test @MainActor func immutableSnapshot() async {
+    var cents = 50
+    let receipt = Receipt(cents: cents)
+    let read: @Sendable () -&gt; Int = { [cents] in cents }
+    cents = 75
+    async let amount = double(receipt)
+    async let fee = double(Receipt(cents: 5))
+    let sum = await amount + fee
+    #expect(sum == 110)
+    #expect(read() == 50)
+    #expect(cents == 75)
+}
+
+private final class Draft {
+    var title = &quot;Lunch&quot;
+}
+
+private actor Archive {
+    nonisolated let name = &quot;Saved&quot;
+    private var draft: Draft?
+    func accept(_ value: sending Draft) { draft = value }
+    func title() -&gt; String? { draft?.title }
+}
+
+@Test func transferOnce() async {
+    let archive = Archive()
+    let draft = Draft()
+    await archive.accept(draft)
+    // Reading draft.title again here would reuse transferred mutable state.
+    #expect(archive.name == &quot;Saved&quot;)
+    #expect(await archive.title() == &quot;Lunch&quot;)
+}</code></pre></div></details>
+<details id="lesson2"><summary>SwiftData, Swift Testing and macros</summary><div class="answer"><p>Run freshContext. Remove the save and inspect what the second context sees. Expand @Model in Xcode. The in-memory store checks save visibility, while an actual migration needs a persisted fixture. Inspect Package.swift to see why the test target can import InterviewKit.</p><p><a href="questions.html#Q808">Q808 · SwiftData</a><br><a href="questions.html#Q809">Q809 · Swift Testing</a><br><a href="questions.html#Q810">Q810 · Swift macros</a><br><a href="questions.html#Q811">Q811 · Swift Package Manager</a></p><pre tabindex="0"><code>@Model final class SavedNote {
+    var title: String
+    init(title: String) { self.title = title }
+}
+
+@Test @MainActor func freshContext() throws {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true)
+    let store = try ModelContainer(for: SavedNote.self, configurations: config)
+    let writer = ModelContext(store)
+    writer.insert(SavedNote(title: &quot;Pick up&quot;))
+    try writer.save()
+    let reader = ModelContext(store)
+    let result = try reader.fetch(FetchDescriptor&lt;SavedNote&gt;())
+    let note = try #require(result.first)
+    #expect(note.title == &quot;Pick up&quot;)
+}</code></pre></div></details>
+<details id="lesson3"><summary>Rendering and field diagnostics</summary><div class="answer"><p>Create two snapshot IDs, move the second to the front and change its title. Reconfigure that ID explicitly. Scroll while observing an ordinary default-mode timer. Compare elapsed time with callback count, then background one window. Describe which work is scene-local and which signals a field report could provide.</p><p><a href="questions.html#Q812">Q812 · Diffable data sources</a><br><a href="questions.html#Q813">Q813 · RunLoop</a><br><a href="questions.html#Q814">Q814 · MetricKit</a><br><a href="questions.html#Q815">Q815 · ScenePhase</a><br><a href="questions.html#Q819">Q819 · Application lifecycle</a></p><pre tabindex="0"><code>@Test func staleCallbackAfterReuse() {
+    struct Request: Equatable { let item: Int; let attempt: Int }
+    let original = Request(item: 42, attempt: 1)
+    let current = Request(item: 42, attempt: 3)
+    #expect(original.item == current.item) // A naive guard accepts stale data.
+    #expect(original != current)
+}</code></pre></div></details>
+<details id="lesson4"><summary>Opaque types, existentials and projections</summary><div class="answer"><p>Predict the array of display titles. Change the wrapper’s limit and explain which test fails. Replace the mixed existential array with one homogeneous concrete type and identify why it cannot store both implementations.</p><p><a href="questions.html#Q816">Q816 · Opaque types and existentials</a><br><a href="questions.html#Q817">Q817 · Property wrappers</a></p><pre tabindex="0"><code>@Observable private final class Total {
+    var units = 1
+}
+
+@propertyWrapper private struct Stars {
+    private var count: Int
+    init(wrappedValue: Int) { count = min(5, max(0, wrappedValue)) }
+    var wrappedValue: Int {
+        get { count }
+        set { count = min(5, max(0, newValue)) }
+    }
+    var projectedValue: Bool { count == 5 }
+}
+
+private protocol Display { var title: String { get } }
+private struct Rating: Display {
+    @Stars var value = 0
+    var title: String { $value ? &quot;Full&quot; : String(value) }
+}
+extension SavedNote: Display {}
+
+private func initial() -&gt; some Display { Rating() }
+
+@Test @MainActor func hiddenAndErasedTypes() {
+    let model = Total()
+    model.units = 8
+    var rating = Rating()
+    rating.value = model.units
+    #expect(rating.value == 5)
+    let mixed: [any Display] = [initial(), rating, SavedNote(title: &quot;Other&quot;)]
+    #expect(mixed.map(\.title) == [&quot;0&quot;, &quot;Full&quot;, &quot;Other&quot;])
+}</code></pre></div></details>
+<details id="race"><summary>Reproduce actor reentrancy</summary><div class="answer"><p>Two customers see one seat. Both stop after checking stock. Release them and the broken implementation reaches −1. The fixed method checks and decrements without suspension, leaving zero. Run swift test --filter oneSeatTwoBuyers inside Practice. The gate is a test helper, never a production lock.</p><p><a href="questions.html#Q082">Q082 · Actor reentrancy</a><br><a href="questions.html#Q818">Q818 · Actor reentrancy lab</a></p><pre tabindex="0"><code>private actor Gate {
+    private var parked: CheckedContinuation&lt;Void, Never&gt;?
+    private var listener: CheckedContinuation&lt;Void, Never&gt;?
+    func park() async {
+        await withCheckedContinuation { c in
+            parked = c
+            listener?.resume()
+            listener = nil
+        }
+    }
+    func waitForArrival() async {
+        if parked == nil { await withCheckedContinuation { listener = $0 } }
+    }
+    func release() { parked?.resume(); parked = nil }
+}
+
+// A deterministic reentrancy counterexample. Both callers pass the same stale check.
+private actor Desk {
+    var stock = 1
+    func broken(pause: @Sendable () async -&gt; Void) async -&gt; Bool {
+        guard stock &gt; 0 else { return false }
+        await pause()
+        stock -= 1
+        return true
+    }
+    func reserve() -&gt; Bool {
+        guard stock &gt; 0 else { return false }
+        stock -= 1
+        return true
+    }
+}
+
+@Test func oneSeatTwoBuyers() async {
+    let a = Gate(), b = Gate(), bad = Desk()
+    async let first = bad.broken { await a.park() }
+    async let second = bad.broken { await b.park() }
+    await a.waitForArrival()
+    await b.waitForArrival()
+    await a.release()
+    await b.release()
+    let receipts = await (first, second)
+    #expect(receipts.0 &amp;&amp; receipts.1)
+    #expect(await bad.stock == -1)
+    let good = Desk()
+    async let left = good.reserve()
+    async let right = good.reserve()
+    let accepted = await [left, right]
+    #expect(accepted.filter { $0 }.count == 1)
+    #expect(await good.stock == 0)
+}</code></pre></div></details>
+</section>
+<footer><a href="#start">Back to rounds ↑</a></footer></main>
+<script>
+const clocks=new Map();
+function update(start){
+ const record=clocks.get(start);
+ if(!record)return;
+ const left=Math.max(0,Math.ceil((record.end-Date.now())/1000));
+ start.parentElement.querySelector("output").textContent=left ? Math.floor(left/60)+":"+String(left%60).padStart(2,"0") : "Time is up";
+ if(!left){clearInterval(record.interval);clocks.delete(start)}
+}
+for(const button of document.querySelectorAll("[data-seconds]")){
+ const reset=button.parentElement.querySelector(".reset");
+ button.onclick=()=>{
+   button.disabled=true;reset.hidden=false;
+   clocks.set(button,{end:Date.now()+Number(button.dataset.seconds)*1000,interval:setInterval(()=>update(button),500)});
+   update(button);
+ };
+ reset.onclick=()=>{
+   clearInterval(clocks.get(button)?.interval);clocks.delete(button);
+   button.disabled=false;reset.hidden=true;button.parentElement.querySelector("output").textContent="";
+ };
+}
+for(const box of document.querySelectorAll("fieldset")){
+ box.onchange=()=>{
+   const n=box.querySelectorAll("input:checked").length;
+   box.querySelector("output").textContent=n+" / 5 · "+(n<3?"Rebuild the missed steps":n<5?"Try a new input":"Defend another approach");
+ };
+}
+function go(){
+ const item=document.getElementById(location.hash.slice(1));
+ if(item?.matches("details")){item.open=true;item.scrollIntoView()}
+}
+window.addEventListener("hashchange",go);
+go();
+</script></html>

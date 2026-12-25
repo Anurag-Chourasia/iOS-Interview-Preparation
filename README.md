@@ -4,10 +4,12 @@
 
 Try one question. Open the lesson to check your answer. Choose **Done** or **Review later**. Your browser saves your place automatically.
 
-[799 iOS questions](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html) · [41 Swift exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#t27) · [Chapter index](QUESTIONS.md) · [Choose your level](ROADMAP.md)
+[819 iOS questions](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html) · [41 Swift exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#t27) · [Top 50](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#top50) · [Practice rounds](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html)
 
 <details>
 <summary>Study plans and progress</summary>
+
+[Choose your level](ROADMAP.md) · [Chapter index](QUESTIONS.md) · [Timed mocks](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#mocks) · [Swift package](Practice/README.md)
 
 The tracker starts with 30 days. Switch plans at any time. Each plan keeps its own progress.
 

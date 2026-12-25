@@ -1,8 +1,8 @@
 # Interview question index
 
-**[Practice 799 individual iOS questions and 41 coding exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html)**
+**[Practice 819 individual iOS questions and 41 coding exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html)**
 
-Search by API or question number, answer aloud and mark each one **Done** or **Review later**. Open **Go deeper** for a related worked example or follow-up. Several questions share a case study.
+Search by API or question number, answer aloud and mark each one **Done** or **Review later**. Open **Go deeper** for a related worked example or follow-up. Each iOS question has its own follow-up. Related questions share case studies. [Modern Swift](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#t28) covers Q800–Q819. [Learn the coding patterns](https://anurag-chourasia.github.io/iOS-Interview-Preparation/workshop.html#patterns) before attempting the exercises.
 
 The chapter prompts below are another way into the same material. They overlap with the numbered questions.
 

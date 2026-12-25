@@ -32,6 +32,6 @@ Try each task before opening the lesson. Change one constraint and explain what 
 
 ## After the last round
 
-Choose your two lowest scores. Try a new [question](QUESTIONS.md) for each tomorrow, then repeat your [level’s mock](guides/order-tracking-interview.md) without notes.
+Choose your two lowest scores from the optional session log, or two questions you marked for review. Try a new [question](QUESTIONS.md) for each tomorrow, then repeat your [level’s mock](guides/order-tracking-interview.md) without notes.
 
 [7 days](7-DAYS.md) · [30 days](30-DAYS.md) · [90 days](90-DAYS.md) · [Home](README.md)
