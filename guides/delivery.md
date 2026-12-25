@@ -1,5 +1,7 @@
 # A green pipeline shipped the wrong build
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#ci-and-delivery)
+
 The team tested commit A, merged a configuration change B and uploaded an archive rebuilt from the branch tip. The tests passed. Staging data appeared in the release candidate. **Which guarantee was missing?** Nobody proved that the signed artifact belonged to the revision and configuration they approved.
 
 ## Trace the artifact
@@ -107,3 +109,11 @@ assert(allPassed(expected: suites, reports: ["checkout": true, "orders": true]))
 **Principal follow-up** — Should every team adopt one pipeline? Standardize provenance, isolation, minimum checks and incident evidence. Pilot shared jobs with two different apps, compare support burden and recovery time, and allow documented exceptions for genuine platform differences. The goal is a release you can explain under pressure.
 
 Practice with [the store submission chapter](distribution.md) and [the regression suite](testing.md).
+
+---
+
+**Check yourself** — Tests pass on one revision but the archive is rebuilt. What evidence ties approval to the actual artifact?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Code quality](quality.md) · [Next · App Store distribution](distribution.md)

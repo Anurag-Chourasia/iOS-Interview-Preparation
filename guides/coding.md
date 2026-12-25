@@ -1,5 +1,7 @@
 # Swift coding rounds
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#coding-practice)
+
 Pick a problem. State the input contract, trace a small example, then explain which information your algorithm can safely discard. Each link takes you to an independent Swift exercise with an edge case and a cost analysis.
 
 For a mock round, let your partner pick one change halfway through. Try duplicated inputs, a stream too large to retain or the requirement to return the actual path instead of its length.
@@ -63,3 +65,11 @@ For a mock round, let your partner pick one change halfway through. Try duplicat
 - [Longest Increasing Subsequence](state.md#longest-increasing-subsequence)
 - [Edit Distance](state.md#edit-distance-between-labels)
 - [Single Number II](state.md#one-signal-among-triples)
+
+---
+
+**Check yourself** — Pick a problem and explain the invariant before opening its solution.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Objective-C runtime](runtime.md) · [Next · Arrays and search](arrays.md)

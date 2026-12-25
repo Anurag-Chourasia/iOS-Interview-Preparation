@@ -1,5 +1,7 @@
 # Prove that an old reply cannot erase a new edit
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#testing)
+
 A customer changes the pickup note from Gate A to Gate B. The first request finishes last. The screen says “Synced” although Gate B has never reached the server. **Which test would fail before the fix and pass afterward?**
 
 The Swift blocks in this chapter belong together in one XCTest file in a Swift 6 test target with Foundation. Run them with the test runner. The tiny production types live alongside the tests to keep the exercise self-contained.
@@ -187,3 +189,11 @@ final class ReopenTests: XCTestCase {
 **Why automate at all?** A deterministic regression test can challenge the same assumption after every change. Reserve exploratory work for unexpected interactions, usability and new risks. The right portfolio depends on the cost of a missed failure and how quickly a failure can be diagnosed.
 
 References include [XCTest](https://developer.apple.com/documentation/xctest), [XCUIAutomation](https://developer.apple.com/documentation/xcuiautomation) and the [persistence exercise](persistence.md#understand-the-stack).
+
+---
+
+**Check yourself** — Which two tests would detect both clearing every pending edit and never clearing one?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · RxSwift](rxswift.md) · [Next · Debugging](debugging.md)

@@ -1,5 +1,7 @@
 # The draft that vanished offline
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#persistence)
+
 A customer edits a pickup note underground. The screen says “Saved”. They kill the app, reopen it offline and see yesterday's note. Ask **what event earned the word saved?** A label update, a durable local write and a server acknowledgement are three different events.
 
 ## Choose the smallest durable home
@@ -178,3 +180,11 @@ This models one replaceable draft. An order submission needs a durable operation
 **Why keep both memory and disk caches?** A memory hit avoids disk and decoding work. A disk cache can survive process termination, subject to eviction. Include account, revision and representation in keys. Invalidate on sign-out, bound cost and treat a miss as ordinary. Preserve the outbox outside both cache layers.
 
 Read Apple's [persistent container](https://developer.apple.com/documentation/coredata/nspersistentcontainer), [fetch batching](https://developer.apple.com/documentation/coredata/nsfetchrequest/fetchbatchsize), [background contexts](https://developer.apple.com/documentation/coredata/using-core-data-in-the-background), [migration](https://developer.apple.com/documentation/coredata/migrating-your-data-model-automatically) and [CloudKit mirroring](https://developer.apple.com/documentation/coredata/mirroring-a-core-data-store-with-cloudkit) guides.
+
+---
+
+**Check yourself** — A saved draft disappears after relaunch. What would a second context prove, and what requires reopening the store?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Networking](networking.md) · [Next · Notifications](notifications.md)

@@ -1,5 +1,7 @@
 # A payment timed out. Did money move?
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#fintech)
+
 A customer pays for a physical order. The phone loses connectivity after submission. Support sees an authorization and the app shows a failure. **Should Retry create another payment?** Start with what the client knows, which system can settle the question and what must survive a restart.
 
 These are engineering interview exercises with fictional data. Real payment, identity, trading and custody obligations depend on the product, provider and jurisdiction. Verify those boundaries with qualified owners before deployment.
@@ -110,3 +112,11 @@ assert(bridged.decimalValue == rounded)
 **Can I coalesce order updates too?** Preserve authoritative fills and reconcile partial execution, cancellation requests and remaining quantity. A cancel request can race with a fill. Show the latest confirmed state, reconcile after a timeout and require explicit review of changed order details. Keep trading authority with the approved service. See [Investor.gov's order type explanations](https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders).
 
 **Staff round** — A payment report and the ledger disagree by one minor unit. Trace quote precision, fees, rounding stage, split remainder and duplicates. Keep the original evidence. Propose a correction entry and an automated invariant that would catch the discrepancy next time.
+
+---
+
+**Check yourself** — A customer sees a timeout and support sees an authorization. What state should the app show next?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · System design](design.md) · [Next · Large-scale systems](scale.md)

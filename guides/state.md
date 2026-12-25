@@ -1,5 +1,7 @@
 # Choosing what to remember
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Browse the coding problems](coding.md)
+
 In a coding round, ask which part of yesterday's work you need to answer today's question. Run these Swift examples independently. Unless the example checks overflow, assume arithmetic fits in Int and inputs fit in memory.
 
 ## Count ways up a staircase
@@ -282,3 +284,11 @@ assert(unmatched([0, 0, Int.min, 0]) == Int.min)
 ```
 
 **Why doesn't XOR work?** Three copies XOR to one copy. Bit-pattern conversion preserves the sign bit. The length check alone cannot prove the frequency promise. If data is untrusted, count occurrences and validate them explicitly. O(n × word width) time and O(1) extra space.
+
+---
+
+**Check yourself** — Why does choosing the largest coin first fail for six with denominations one, three and four?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Lists, trees and graphs](traversal.md) · [Next · Human Interface Guidelines](interface.md)

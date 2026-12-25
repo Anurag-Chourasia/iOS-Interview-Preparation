@@ -1,5 +1,7 @@
 # UIKit through a disappearing price
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#uikit)
+
 A checkout row looks fine in English. Increase the text size and the price vanishes. Scroll and an old picture appears. Tap the visible corner of the button and nothing happens. Investigate each failure independently. Run the Swift examples separately on the main actor with UIKit.
 
 ## Pick the right lifecycle callback
@@ -223,3 +225,11 @@ This checks the stored destination. To judge appearance, run an onscreen transit
 ## References
 
 Consult Apple's [controller lifecycle](https://developer.apple.com/documentation/uikit/uiviewcontroller), [hit testing](https://developer.apple.com/documentation/uikit/uiview/hittest(_:with:)), [cell reuse](https://developer.apple.com/documentation/uikit/uitableviewcell/prepareforreuse()) and [transition context](https://developer.apple.com/documentation/uikit/uiviewcontrollercontexttransitioning).
+
+---
+
+**Check yourself** — An old image returns after the cell displays the same order again. Why is comparing order IDs insufficient?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Human Interface Guidelines](interface.md) · [Next · SwiftUI](swiftui.md)

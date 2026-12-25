@@ -1,5 +1,7 @@
 # SwiftUI through a cart that forgets its edits
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#swiftui)
+
 A customer changes a quantity, opens delivery options and returns. The quantity resets. Sometimes typing in one row changes another. Start by asking **who owns the value, what identifies the row and what event should end the edit?**
 
 Examples target iOS 17 or later. Use Swift 6 and try each independently. The assertions exercise local logic or construct views. Use a running app for the interaction drills.
@@ -323,3 +325,11 @@ assert(preview.enabled)
 **How would you prove the cart fix?** Unit-test validation and route construction. Run a UI test that edits the second row, inserts a new first row, opens delivery options, returns and verifies the edited item by ID. Repeat with large text, a slow response and cancellation. Previews help compare variants but cannot establish navigation, memory or assistive technology behavior.
 
 See Apple's [Observation migration guide](https://developer.apple.com/documentation/swiftui/migrating-from-the-observable-object-protocol-to-the-observable-macro), [Layout](https://developer.apple.com/documentation/swiftui/layout), [NavigationStack](https://developer.apple.com/documentation/swiftui/navigationstack), [UIViewRepresentable](https://developer.apple.com/documentation/swiftui/uiviewrepresentable) and [UIHostingController](https://developer.apple.com/documentation/swiftui/uihostingcontroller).
+
+---
+
+**Check yourself** — How can a fresh view value keep an old draft? Name a change that intentionally resets the draft.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · UIKit](uikit.md) · [Next · Accessibility](accessibility.md)

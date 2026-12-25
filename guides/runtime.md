@@ -1,5 +1,7 @@
 # Objective-C runtime through a missing update
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#objective-c-runtime)
+
 A Swift checkout screen wraps an older Objective-C model. The debugger shows the new quantity, but the observation callback never fires. Before changing the UI, establish how that property is exposed, written and observed.
 
 ## Trace the message
@@ -88,3 +90,11 @@ observeLine()
 **Why is my Swift method missing?** Verify target membership, module name, visibility and representable parameter types. An NSObject subclass with selected @objc members offers a narrow bridge. The attribute exposes an Objective-C entry point. Dynamic dispatch requirements are separate. A Swift-only generic function may need a concrete adapter. Inspect the generated interface and nullability rather than guessing the imported spelling.
 
 Read [the runtime APIs](https://developer.apple.com/documentation/objectivec/objective-c-runtime), [KVO in Swift](https://developer.apple.com/documentation/swift/using-key-value-observing-in-swift), [importing Objective-C](https://developer.apple.com/documentation/swift/importing-objective-c-into-swift) and [importing Swift](https://developer.apple.com/documentation/swift/importing-swift-into-objective-c).
+
+---
+
+**Check yourself** — A property reads correctly but its observer stays silent. Give two explanations.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Concurrency](concurrency.md) · [Next · Coding practice](coding.md)

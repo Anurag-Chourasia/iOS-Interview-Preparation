@@ -1,5 +1,7 @@
 # Can a customer confirm the right total?
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#accessibility)
+
 A sighted tester sees “£12.50” beside a bright green checkmark. VoiceOver announces “image, button”. A customer using large text sees the digits without the currency. **What information and actions must survive a different way of using the app?**
 
 Use a fictional checkout. The separate Swift blocks target iOS 17 or later. They verify configured properties or construct views. Listen to the actual device before claiming a spoken result.
@@ -143,3 +145,11 @@ Switch Control supports selecting items through switches and scanning. Assistive
 **What does a useful bug report contain?** Include device, OS, language, text size, assistive technology settings, exact navigation steps, expected information and the actual spoken or visual result. Use synthetic orders. Retest the complete flow after a fix, including cancellation and a failed payment.
 
 Read [Apple's accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility), [UIFontMetrics](https://developer.apple.com/documentation/uikit/uifontmetrics) and the [accessibility framework overview](https://developer.apple.com/documentation/accessibility).
+
+---
+
+**Check yourself** — What can pass a label assertion yet still sound wrong when a customer hears the total?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · SwiftUI](swiftui.md) · [Next · Localization](localization.md)

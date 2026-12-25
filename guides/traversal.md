@@ -1,5 +1,7 @@
 # Following links without getting lost
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Browse the coding problems](coding.md)
+
 A route map can revisit a station. Two stations can also share a name. Decide whether you need identity, value equality or a visit count before writing the loop. Each Swift example is independent.
 
 ## Reverse a chain
@@ -308,3 +310,11 @@ assert(!possible(1, [(0,0)]))
 ```
 
 **Must the ready list be FIFO?** Any ready course is valid for feasibility. A priority queue helps if you need the smallest available ID first. A blocked course may simply depend on a cycle, so reporting every blocked course as a cycle member would misdiagnose the problem. O(V + E) time and space.
+
+---
+
+**Check yourself** — Two nodes have identical labels. How do you prove a loop exists without confusing value and identity?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Strings and stacks](strings.md) · [Next · Dynamic programming and windows](state.md)

@@ -1,5 +1,7 @@
 # The list still stutters at 60 FPS
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#performance)
+
 One tester reports a frozen scroll just after the first restaurant appears. Another sends a screenshot of a healthy frame-rate counter. **Can both be right?** Yes. A short hitch can disappear inside an average. Find the interval the customer actually experienced.
 
 ## Start with a trace
@@ -95,3 +97,11 @@ This assumes the service supplied a definite result for each entry. An unknown w
 Give the interviewer a baseline, a trace tied to the symptom, one intervention, a repeat measurement and a guardrail. For a thumbnail cache that guardrail might be peak memory on the lowest supported device. If the result is synthetic, say so.
 
 See [launch performance](https://developer.apple.com/documentation/xcode/reducing-your-app-s-launch-time), [table prefetching](https://developer.apple.com/documentation/uikit/uitableviewdatasourceprefetching), [fetched results](https://developer.apple.com/documentation/coredata/nsfetchedresultscontroller) and [shipping performance](https://developer.apple.com/documentation/xcode/analyzing-the-performance-of-your-shipping-app).
+
+---
+
+**Check yourself** — Two frame traces have equal averages. Which measurement exposes the visible pause?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Debugging](debugging.md) · [Next · Security](security.md)

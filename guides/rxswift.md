@@ -1,5 +1,7 @@
 # RxSwift through a delivery screen
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#rxswift)
+
 An order screen has a tracking feed, a search field and a retry button. You have five minutes to explain why it sometimes shows old data. Start by drawing what each subscriber sees.
 
 The independent Swift examples use RxSwift 6.10.2. Run each in a target that links RxSwift. The UIKit discussion also uses RxCocoa.
@@ -157,3 +159,11 @@ binding.dispose()
 ## Check your reasoning
 
 Consult the [observable contract](https://docs.rxswift.org/protocols/observabletype), [traits guide](https://github.com/ReactiveX/RxSwift/blob/6.10.2/Documentation/Traits.md) and [asSingle implementation](https://github.com/ReactiveX/RxSwift/blob/6.10.2/RxSwift/Observables/AsSingle.swift). Then try the [order tracking interview](order-tracking-interview.md).
+
+---
+
+**Check yourself** — Why does asSingle wait after one value? What changes if another value arrives before completion?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Platform features](features.md) · [Next · Testing](testing.md)

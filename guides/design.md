@@ -1,5 +1,7 @@
 # System design through six changing constraints
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#system-design)
+
 An interviewer asks you to design a social feed. Ten minutes later it has to work offline. Then the app must support live video. A list of frameworks will not explain which guarantees survive those changes.
 
 ## Draw the first read and write
@@ -91,3 +93,11 @@ assert(feed.posts[4]?.version == 2)
 **What analytics actually helps?** Define one event per decision point, for example transfer submitted and status reconciled. Use stable event IDs for retry, a schema version, a bounded queue and a retention policy. Exclude account details and free text. Respect consent changes before upload. Compare completion and recovery by app version and connection class. Losing analytics must never prevent a payment from finishing.
 
 **Principal round** — A proposal would make every feature use the banking sync engine. Name one shared guarantee worth funding, one guarantee that does not transfer and one measurable condition for stopping the migration. A video player can drop obsolete frames. A ledger cannot drop obsolete-looking transactions.
+
+---
+
+**Check yourself** — Which guarantee can chat, streaming and a ledger share, and which event may each safely drop?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · App Store distribution](distribution.md) · [Next · Fintech](fintech.md)

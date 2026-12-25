@@ -1,5 +1,7 @@
 # Same order, different language, different clock
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#localization)
+
 A customer reads the app in English, uses an Indian number format and schedules pickup at a London store. The receipt shows a rupee symbol for a purchase made in pounds. **Which setting should have decided the currency?** The transaction did. The locale tells you how to display it.
 
 ## Separate decisions before formatting
@@ -103,3 +105,11 @@ print(display.string(from: instant))
 **Why is the store listing still English?** App Store Connect manages localized metadata independently of the app bundle. Localize the name, subtitle, description, keywords, screenshots and release notes as applicable. Check fallback storefront behavior and make sure local screenshots show features available to that audience.
 
 Read [string catalogs](https://developer.apple.com/documentation/xcode/localizing-and-varying-text-with-a-string-catalog), [localization export](https://developer.apple.com/documentation/xcode/exporting-localizations), [Locale](https://developer.apple.com/documentation/foundation/locale) and [DateFormatter](https://developer.apple.com/documentation/foundation/dateformatter).
+
+---
+
+**Check yourself** — A customer in France buys a UK order. Which setting controls the currency and which controls the separator?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Accessibility](accessibility.md) · [Next · Architecture and SOLID](architecture.md)

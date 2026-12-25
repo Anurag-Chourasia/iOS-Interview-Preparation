@@ -1,19 +1,18 @@
 # iOS Interview Preparation
 
-A community interview guide for iOS engineers from first job to principal. Start with the [role roadmap](ROADMAP.md), jump to [Swift coding practice](guides/coding.md) or try this opening question.
+**[Start here · Choose your level and get your first exercise](ROADMAP.md)**
 
-**An order was ready. Then the screen went back to “Preparing”. What happened?**
+Learn Swift and iOS through interview questions, runnable examples and cases where a reasonable answer breaks. Each route starts with one problem and ends with a way to check your reasoning.
 
-Start with the [six-round mock interview](guides/order-tracking-interview.md). Pick your level, answer aloud and open the suggested answer. If you get stuck, draw the order in which events arrived. Change one event and explain whether your answer still holds.
+Already studying? [7 days](7-DAYS.md) · [30 days](30-DAYS.md) · [90 days](90-DAYS.md) · [Track progress](PROGRESS.md)
 
-| Preparing for | Try this first | What to demonstrate |
-|---|---|---|
-| Fresher | [First launch offline](guides/order-tracking-interview.md#fresher) | Explain what the app actually knows |
-| Junior | [A reused cell](guides/order-tracking-interview.md#junior) | Reproduce the wrong result before fixing it |
-| Mid-level | [Conflicting responses](guides/networking.md#which-response-belongs-on-screen) | Distinguish request identity from data freshness |
-| Senior | [Migrating stored data](guides/order-tracking-interview.md#senior) | Protect existing users during rollout and rollback |
-| Staff | [A cross-platform incident](guides/order-tracking-interview.md#staff) | Get teams to agree on a testable contract |
-| Principal | [A platform investment](guides/order-tracking-interview.md#principal) | Decide what to share, what it costs and when to stop |
+Looking for one concept? [Search the question index](QUESTIONS.md) or [browse 41 coding exercises](guides/coding.md).
+
+## Try a five-minute interview
+
+An order was ready. Then the screen went back to “Preparing”. What happened?
+
+[Pick your round](guides/order-tracking-interview.md), explain your answer aloud and expand the comparison. Change the order in which the updates arrived. Does your answer still hold?
 
 ## Start with the fundamentals
 

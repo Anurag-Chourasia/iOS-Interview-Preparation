@@ -1,0 +1,797 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Study tracker · iOS Interview Preparation</title>
+<style>
+*{box-sizing:border-box}
+body{font:1rem/1.55 system-ui,sans-serif;color:#182a41;background:#f4f6fa;margin:0}
+main{max-width:55rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+h1{font-size:clamp(1.95rem,6vw,2.9rem);line-height:1.12;letter-spacing:-.04em;margin:.6rem 0}
+h2{font-size:1.25rem;margin:0}
+a{color:#154da1;text-underline-offset:.18em}
+header>a{font-weight:650}
+button,select{font:inherit;color:inherit;background:white;min-height:44px;border:1px solid #9aaabc;border-radius:.55rem;padding:.45rem .75rem;cursor:pointer}
+button:hover,select:hover{background:#edf3ff}
+:focus-visible{outline:3px solid #b55000;outline-offset:3px}
+.bar,footer{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.bar{justify-content:space-between;margin:1.4rem 0 .7rem}
+.bar label{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+section,li{background:white;border:1px solid #d6dfea;border-radius:.9rem;padding:1rem}
+section{border-top:4px solid #2368c9}
+progress{accent-color:#137458;width:100%;height:1.1rem;margin:.75rem 0}
+p{margin:.45rem 0}
+ol{list-style:none;padding:0}
+li{display:flex;align-items:center;gap:1rem;margin:.7rem 0}
+li div{flex:1}
+li.done{border-left:5px solid #137458}
+li strong{display:block;color:#465b75;font-size:.88rem}
+li a{font-weight:650}
+#next{background:#174d9a;color:white}
+#notice{color:#814008}
+small{display:block;margin:.7rem 0}
+@media(max-width:560px){li{align-items:stretch;flex-direction:column;gap:.45rem}select{max-width:100%}}
+</style>
+<main>
+<header>
+<a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation">iOS Interview Preparation</a>
+<h1>My study tracker</h1>
+<p>One point each for explaining the rule, tracing an example and handling a counterexample. Score 3 to complete a day.</p>
+</header>
+<noscript>Turn on JavaScript to use this tracker or copy the Markdown progress log.</noscript>
+<div class="bar">
+<label>Study plan <select id="plan"><option value="7">7 days</option><option value="30" selected>30 days</option><option value="90">90 days</option></select></label>
+<label>Show <select id="filter"><option value="all">All days</option><option value="untried">Untried</option><option value="review">Needs review</option><option value="done">Completed</option></select></label>
+</div>
+<section>
+<h2 id="summary" aria-live="polite"></h2>
+<progress aria-label="Completed days" id="meter"></progress>
+<div><button id="next">Next untried day</button></div>
+</section>
+<p id="notice" role="status"></p>
+<ol id="tasks" aria-label="Practice days"></ol>
+<footer>
+<button id="backup">Download backup</button>
+<button id="restore">Restore backup</button>
+<input id="file" hidden type="file" accept=".json">
+</footer>
+<small id="storage">Scores stay in this browser when local storage is available. Back up before moving the file or clearing your browser data. Lessons open online in a new tab.</small>
+</main>
+<script>
+"use strict";
+const plans = {
+  "7": [
+    [
+      "Swift copies",
+      "guides/swift.md#does-a-copy-freeze-everything",
+      "Predict the saved basket output. Replace the shared address with a value and explain what changes."
+    ],
+    [
+      "ARC and ownership",
+      "guides/memory.md#draw-the-owners",
+      "Draw the menu cycle. Break the delegate and closure edges separately and predict which object survives."
+    ],
+    [
+      "Actor reentrancy",
+      "guides/concurrency.md#protect-a-decision",
+      "Explain how two customers see one seat. Move a suspension between checking and claiming and trace both callers."
+    ],
+    [
+      "UI correctness",
+      "guides/uikit.md#reuse-the-view-without-reusing-the-answer",
+      "Reproduce the stale cell bug with the same ID twice. Give the equivalent identity mistake in SwiftUI."
+    ],
+    [
+      "Failures and retries",
+      "guides/networking.md#when-is-retry-dangerous",
+      "Explain a checkout timeout. Name one operation safe to retry and one requiring reconciliation."
+    ],
+    [
+      "Timed coding",
+      "guides/coding.md",
+      "Solve one unfamiliar exercise in 20 minutes. Trace a duplicate input and explain the space cost."
+    ],
+    [
+      "Mock and debrief",
+      "guides/order-tracking-interview.md",
+      "Answer your level’s round, then the next harder follow-up. Finish with one real disagreement and what changed your mind."
+    ]
+  ],
+  "30": [
+    [
+      "Value semantics",
+      "guides/swift.md#does-a-copy-freeze-everything",
+      "Copy a basket, edit its nested address and predict both outputs."
+    ],
+    [
+      "Optionals",
+      "guides/swift.md#what-does-missing-mean",
+      "Model a free fee, a missing fee and a failed quote. Draw the UI for all three."
+    ],
+    [
+      "Protocol dispatch",
+      "guides/swift.md#which-implementation-runs",
+      "Predict which badge prints. Move the method into the protocol requirements and retry."
+    ],
+    [
+      "Object lifetimes",
+      "guides/memory.md#draw-the-owners",
+      "Draw the loader graph and show how an escaping closure keeps the screen alive."
+    ],
+    [
+      "Two Sum",
+      "guides/arrays.md#two-receipts-add-to-a-refund",
+      "Solve with repeated amounts. Explain why a receipt cannot pair with itself."
+    ],
+    [
+      "Sliding windows",
+      "guides/strings.md#longest-stretch-without-repetition",
+      "Trace abba by hand and justify why the left boundary never retreats."
+    ],
+    [
+      "First mock",
+      "guides/order-tracking-interview.md#fresher",
+      "Describe the first offline screen. Add one test that distinguishes an empty result from a failed fetch."
+    ],
+    [
+      "Lifecycle",
+      "guides/uikit.md#pick-the-right-lifecycle-callback",
+      "Place setup, refresh and cleanup in callbacks. Explain returning from a cancelled transition."
+    ],
+    [
+      "Cell reuse",
+      "guides/uikit.md#reuse-the-view-without-reusing-the-answer",
+      "Render the same meal twice and deliver the older reply last. Guard the final assignment."
+    ],
+    [
+      "State ownership",
+      "guides/swiftui.md#find-the-source-of-truth",
+      "Give an editor a draft and a Cancel action. Show why editing the committed value directly fails."
+    ],
+    [
+      "Navigation",
+      "guides/swiftui.md#navigate-with-data",
+      "Build a path for a valid link and a deleted record. Explain duplicate delivery."
+    ],
+    [
+      "Accessible totals",
+      "guides/accessibility.md#name-the-action-and-its-state",
+      "Specify the expected spoken label, currency and action. Identify what a unit test cannot hear."
+    ],
+    [
+      "Dates and regions",
+      "guides/localization.md#preserve-the-appointment",
+      "Convert one pickup instant into two local times. Explain an ambiguous appointment."
+    ],
+    [
+      "UI mock",
+      "guides/order-tracking-interview.md#junior",
+      "Explain the reused-cell failure without naming an API first. Add a SwiftUI variation."
+    ],
+    [
+      "HTTP contract",
+      "guides/networking.md#did-the-request-succeed",
+      "Trace a 503 with an HTML body and a 200 with the wrong order ID."
+    ],
+    [
+      "Actor isolation",
+      "guides/concurrency.md#protect-a-decision",
+      "Make a seat claim atomic and explain what still fails across two devices."
+    ],
+    [
+      "Task groups",
+      "guides/concurrency.md#limit-the-number-of-children",
+      "Limit outstanding tasks to two and preserve input order. Test an empty list."
+    ],
+    [
+      "Offline sync",
+      "guides/persistence.md#synchronize-without-losing-a-draft",
+      "Queue two notes and acknowledge the older one. State the durable recovery rule."
+    ],
+    [
+      "Regression test",
+      "guides/testing.md#make-the-bug-deterministic",
+      "Write the two acknowledgement tests. Break the guard and predict the failed assertion."
+    ],
+    [
+      "SOLID",
+      "guides/architecture.md#make-solid-observable",
+      "Replace the formatter with one that violates its behavioral contract. Simplify the boundary."
+    ],
+    [
+      "Mid-level mock",
+      "guides/order-tracking-interview.md#mid-level",
+      "Defend which update wins and what you do when two equal revisions disagree."
+    ],
+    [
+      "Crash reports",
+      "guides/debugging.md#turn-a-crash-into-a-regression-test",
+      "Explain how to find the matching symbols and what evidence to share safely."
+    ],
+    [
+      "Frame pacing",
+      "guides/performance.md#start-with-a-trace",
+      "Compare equal averages with different frame intervals. Choose the next instrument."
+    ],
+    [
+      "Session ownership",
+      "guides/security.md#keep-a-session-from-returning",
+      "Sign out during refresh. Show how to reject the old response after a new login."
+    ],
+    [
+      "Release recovery",
+      "guides/delivery.md#promote-and-recover",
+      "Plan a rollback after a schema change. Separate installed binaries from server switches."
+    ],
+    [
+      "Graph practice",
+      "guides/traversal.md#schedule-prerequisites",
+      "Order four dependent tasks and introduce a cycle. Explain the remaining blocked nodes."
+    ],
+    [
+      "Feed design",
+      "guides/design.md#a-photo-feed-becomes-a-news-reader",
+      "Sketch pagination, image caching and recovery after an interrupted upload."
+    ],
+    [
+      "Rollout",
+      "guides/scale.md#roll-out-without-losing-control",
+      "Design a small pilot with one stopping condition and a fallback for offline clients."
+    ],
+    [
+      "Behavioral rehearsal",
+      "guides/behavioral.md#start-with-one-disputed-decision",
+      "Describe a real trade-off. Separate your contribution from the team outcome."
+    ],
+    [
+      "Final mock",
+      "guides/order-tracking-interview.md",
+      "Run your target round, one coding exercise and a follow-up under a changed constraint."
+    ]
+  ],
+  "90": [
+    [
+      "Copy a basket",
+      "guides/swift.md#does-a-copy-freeze-everything",
+      "Predict which fields are independent. Draw two boxes and the shared address."
+    ],
+    [
+      "Missing information",
+      "guides/swift.md#what-does-missing-mean",
+      "Write states for loading, free delivery, unavailable and quoted. Give each a display rule."
+    ],
+    [
+      "Capture a callback",
+      "guides/swift.md#who-keeps-the-screen-alive",
+      "Remove the weak capture in the demonstration. Trace the ownership change."
+    ],
+    [
+      "Choose a dispatch rule",
+      "guides/swift.md#which-implementation-runs",
+      "Compare a protocol requirement with an extension-only method using the same caller."
+    ],
+    [
+      "Typed IDs",
+      "guides/swift.md#which-type-information-matters",
+      "Prevent a driver ID from reaching a receipt function. Identify the unsafe decoding boundary."
+    ],
+    [
+      "Recover from errors",
+      "guides/swift.md#how-should-failures-travel",
+      "Trace defer on success and failure. Explain what information try? would discard."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#fresher",
+      "Explain why an empty screen cannot invent an order status."
+    ],
+    [
+      "Hash table",
+      "guides/arrays.md#two-receipts-add-to-a-refund",
+      "Show why one 7 cannot make 14. Add the second 7 and trace the lookup."
+    ],
+    [
+      "Best run",
+      "guides/arrays.md#best-uninterrupted-stretch",
+      "Use an all-negative list and explain why a zero default fails."
+    ],
+    [
+      "Intervals",
+      "guides/arrays.md#merge-booking-intervals",
+      "Merge overlapping bookings. Change the input to adjacent half-open bookings."
+    ],
+    [
+      "Binary search",
+      "guides/arrays.md#find-the-earliest-match",
+      "Find the earliest duplicate and handle an insertion after the final item."
+    ],
+    [
+      "Unicode",
+      "guides/strings.md#reverse-a-display-name",
+      "Reverse an emoji and a combining mark. Define the unit you are reversing."
+    ],
+    [
+      "Window invariant",
+      "guides/strings.md#longest-stretch-without-repetition",
+      "Trace the dictionary and left edge through abba."
+    ],
+    [
+      "Review",
+      "guides/coding.md",
+      "Solve a different array problem aloud. State the baseline and justify the improvement."
+    ],
+    [
+      "Ownership graph",
+      "guides/memory.md#draw-the-owners",
+      "Find both routes from loader to screen and break each independently."
+    ],
+    [
+      "Observe allocations",
+      "guides/memory.md#separate-a-leak-from-a-peak",
+      "Describe which counts should fall after dismissal and which can stay high."
+    ],
+    [
+      "Images",
+      "guides/memory.md#budget-the-pixels",
+      "Estimate decoded memory for a 4000 × 3000 bitmap and propose a smaller representation."
+    ],
+    [
+      "Cache eviction",
+      "guides/memory.md#decide-what-can-disappear",
+      "Evict every preview. Explain why reopening still works and where duplicate downloads start."
+    ],
+    [
+      "KVO",
+      "guides/runtime.md#observe-the-write",
+      "Invalidate the observation token early and predict the model value and callback history."
+    ],
+    [
+      "Interoperability",
+      "guides/runtime.md#cross-the-language-boundary",
+      "Sketch both language import directions and one API that needs an adapter."
+    ],
+    [
+      "Review",
+      "guides/debugging.md#explain-the-slowdown",
+      "Explain how you would distinguish a leak, a warm cache and a temporary peak."
+    ],
+    [
+      "Controller lifecycle",
+      "guides/uikit.md#pick-the-right-lifecycle-callback",
+      "Choose when to install constraints and when to refresh an address."
+    ],
+    [
+      "Layout",
+      "guides/uikit.md#give-the-price-room",
+      "Assign horizontal priorities to the price and title. Explain when priorities are insufficient."
+    ],
+    [
+      "Hit testing",
+      "guides/uikit.md#trace-the-touch",
+      "Calculate the visible but untappable portion of the button. Repair the hierarchy."
+    ],
+    [
+      "Reuse",
+      "guides/uikit.md#reuse-the-view-without-reusing-the-answer",
+      "Deliver callbacks for visits 42, 51 and 42 out of order."
+    ],
+    [
+      "Refresh",
+      "guides/uikit.md#coordinate-refresh-and-navigation",
+      "Draw who owns the spinner after a second refresh supersedes the first."
+    ],
+    [
+      "Transitions",
+      "guides/uikit.md#animate-the-right-state",
+      "Plan an interactive dismissal cancelled halfway through."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#junior",
+      "Explain why cancellation alone does not protect the next cell configuration."
+    ],
+    [
+      "Identity",
+      "guides/swiftui.md#a-description-with-an-identity",
+      "Insert a row above an active edit. Compare positional and stable IDs."
+    ],
+    [
+      "Draft ownership",
+      "guides/swiftui.md#find-the-source-of-truth",
+      "Implement Save and Cancel without leaking cancelled changes into the shared model."
+    ],
+    [
+      "Layout",
+      "guides/swiftui.md#make-the-layout-explain-itself",
+      "Swap padding and background. Sketch both results before opening a preview."
+    ],
+    [
+      "Navigation",
+      "guides/swiftui.md#navigate-with-data",
+      "Handle a valid deep link, an unauthorized account and a duplicate tap."
+    ],
+    [
+      "Animations",
+      "guides/swiftui.md#animate-change-without-losing-meaning",
+      "Animate an insertion while respecting Reduce Motion."
+    ],
+    [
+      "Async loading",
+      "guides/swiftui.md#explain-a-flickering-list",
+      "Switch the selected order during a load and reject stale state."
+    ],
+    [
+      "Review",
+      "guides/swiftui.md#cross-the-uikit-boundary",
+      "Describe how to embed the feature in UIKit with one navigation owner."
+    ],
+    [
+      "Presentation",
+      "guides/interface.md#decide-whether-to-interrupt",
+      "Choose between a sheet, push and alert for three editing decisions."
+    ],
+    [
+      "Spoken output",
+      "guides/accessibility.md#name-the-action-and-its-state",
+      "Specify the amount, role and action a customer should hear for a refund."
+    ],
+    [
+      "Focus",
+      "guides/accessibility.md#choose-the-stops-and-their-order",
+      "Group a row without hiding its Edit control. Explain focus after deletion."
+    ],
+    [
+      "Dynamic Type",
+      "guides/accessibility.md#let-content-grow",
+      "Try the largest text size or sketch its layout. Identify which constraints must change."
+    ],
+    [
+      "Translation",
+      "guides/localization.md#give-translators-a-complete-thought",
+      "Give translators two meanings of Order and a pluralized count with context."
+    ],
+    [
+      "Time zones",
+      "guides/localization.md#preserve-the-appointment",
+      "Compare tomorrow at the same time with adding 24 hours across a clock change."
+    ],
+    [
+      "Review",
+      "guides/accessibility.md#test-a-complete-purchase",
+      "Walk through checkout without relying on sight, color or a swipe-only action."
+    ],
+    [
+      "Reentrancy",
+      "guides/concurrency.md#protect-a-decision",
+      "Hold the last seat across two claim attempts and identify the decision boundary."
+    ],
+    [
+      "Queues",
+      "guides/concurrency.md#know-what-waits",
+      "Draw a deadlock between two queues. Break one waiting dependency."
+    ],
+    [
+      "Operations",
+      "guides/concurrency.md#model-dependencies",
+      "Cancel the prerequisite and explain why dependent work can still start."
+    ],
+    [
+      "Task groups",
+      "guides/concurrency.md#limit-the-number-of-children",
+      "Return results in input order with bounded work and one cancelled child."
+    ],
+    [
+      "Continuations",
+      "guides/concurrency.md#bridge-one-answer-or-many",
+      "Draw two completion paths and ensure exactly one can resume the waiter."
+    ],
+    [
+      "Streams",
+      "guides/rxswift.md#how-many-answers-should-arrive",
+      "Trace a single value followed by silence, completion or another value."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#mid-level",
+      "Distinguish the newest request from the freshest server snapshot."
+    ],
+    [
+      "HTTP",
+      "guides/networking.md#did-the-request-succeed",
+      "Separate transport, status, decoding and identity errors with one fixture each."
+    ],
+    [
+      "Retry",
+      "guides/networking.md#when-is-retry-dangerous",
+      "Describe how a stable operation ID prevents an accidental second purchase."
+    ],
+    [
+      "Storage",
+      "guides/persistence.md#choose-the-smallest-durable-home",
+      "Choose where to store a preference, a draft, a thumbnail and a credential."
+    ],
+    [
+      "Context save",
+      "guides/persistence.md#understand-the-stack",
+      "Compare a pending insert with a saved record visible to a second reader."
+    ],
+    [
+      "Migration",
+      "guides/persistence.md#survive-a-version-change",
+      "Split one free-form note into fields while preserving ambiguous records."
+    ],
+    [
+      "Outbox",
+      "guides/persistence.md#synchronize-without-losing-a-draft",
+      "Trace a restart between local commit and remote acknowledgement."
+    ],
+    [
+      "Review",
+      "guides/notifications.md#plan-for-missing-delivery",
+      "Recover the latest order status when a background notification never arrives."
+    ],
+    [
+      "TDD",
+      "guides/testing.md#make-the-bug-deterministic",
+      "Write a test for a stale reply and a second for a valid reply."
+    ],
+    [
+      "Network doubles",
+      "guides/testing.md#replace-the-smallest-dependency",
+      "Return a refusal with malformed content and assert the intended error."
+    ],
+    [
+      "Durability",
+      "guides/testing.md#check-the-storage-boundary",
+      "Reopen a temporary SQLite store and compare with an in-memory check."
+    ],
+    [
+      "Debugger",
+      "guides/debugging.md#stop-on-the-interesting-event",
+      "Pick a conditional breakpoint and explain when inspecting an expression can change behavior."
+    ],
+    [
+      "View hierarchy",
+      "guides/debugging.md#follow-the-missing-view",
+      "Differentiate a hidden label from a broken constraint."
+    ],
+    [
+      "Frame trace",
+      "guides/performance.md#start-with-a-trace",
+      "Choose the instrument for a hitch with a quiet CPU."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#senior",
+      "Present migration evidence and a safe recovery plan for older clients."
+    ],
+    [
+      "Storage policy",
+      "guides/security.md#decide-what-a-lock-protects",
+      "Choose when a credential must be available. Explain the locked-device trade-off."
+    ],
+    [
+      "Session race",
+      "guides/security.md#keep-a-session-from-returning",
+      "Prevent a delayed refresh from reviving an old account."
+    ],
+    [
+      "Unknown payment",
+      "guides/fintech.md#survive-an-unknown-outcome",
+      "Draw the states after a timeout and identify who decides the result."
+    ],
+    [
+      "Signing",
+      "guides/distribution.md#identify-the-build",
+      "Explain why a valid developer build can fail during distribution."
+    ],
+    [
+      "Purchase recovery",
+      "guides/distribution.md#separate-payment-from-access",
+      "Simulate a duplicate verified transaction and a restart before completion."
+    ],
+    [
+      "Build identity",
+      "guides/delivery.md#trace-the-artifact",
+      "Track an approved revision through tests, archive and promotion."
+    ],
+    [
+      "Review",
+      "guides/delivery.md#promote-and-recover",
+      "Explain how to stop a bad release when the binary is already installed."
+    ],
+    [
+      "Substitution",
+      "guides/architecture.md#make-solid-observable",
+      "Design a formatter that compiles but violates the caller’s promise."
+    ],
+    [
+      "Modules",
+      "guides/architecture.md#draw-module-boundaries",
+      "Draw the smallest feature extraction without circular imports."
+    ],
+    [
+      "Widget",
+      "guides/features.md#schedule-a-widget",
+      "Decide which updates are predictable and which require new data."
+    ],
+    [
+      "Photo feed",
+      "guides/design.md#a-photo-feed-becomes-a-news-reader",
+      "Handle overlapping pages, stale media and a revoked private post."
+    ],
+    [
+      "Messaging",
+      "guides/design.md#a-message-becomes-a-call",
+      "Compare message delivery, live calls and replayable video under packet loss."
+    ],
+    [
+      "Experiments",
+      "guides/scale.md#design-an-experiment-you-can-interpret",
+      "Choose a success metric and a guardrail for a faster checkout."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#staff",
+      "Negotiate a compatible contract with a platform that cannot migrate this quarter."
+    ],
+    [
+      "Cycles",
+      "guides/traversal.md#find-a-loop-and-its-entrance",
+      "Show why equal node names cannot prove a cycle. Locate its entrance."
+    ],
+    [
+      "Grid traversal",
+      "guides/traversal.md#count-islands",
+      "Count islands and change the connectivity rule to include diagonals."
+    ],
+    [
+      "Dynamic programming",
+      "guides/state.md#pay-with-the-fewest-coins",
+      "Find the smallest payment for six and explain the failure of greedy selection."
+    ],
+    [
+      "Sliding maximum",
+      "guides/state.md#largest-value-in-the-last-k-readings",
+      "Trace two equal readings with different expiry times."
+    ],
+    [
+      "Review",
+      "guides/quality.md#decide-what-to-simplify",
+      "Defend or reject a refactor that removes a named error case."
+    ],
+    [
+      "Data lifecycle",
+      "guides/scale.md#account-for-every-copy-of-data",
+      "Trace one deletion request through queues, backups and third parties."
+    ],
+    [
+      "Review",
+      "guides/order-tracking-interview.md#principal",
+      "Propose one shared capability, its operating cost and when to stop funding it."
+    ],
+    [
+      "Timed implementation",
+      "guides/coding.md",
+      "Pick an unseen problem. Solve, test and explain the time and space costs in 30 minutes."
+    ],
+    [
+      "Disagreement",
+      "guides/behavioral.md#start-with-one-disputed-decision",
+      "Give a two-minute example with an alternative, personal decision and verified result."
+    ],
+    [
+      "Whiteboard",
+      "guides/design.md#a-product-search-becomes-a-checkout",
+      "Draw checkout across two devices. Introduce a timeout and a conflicting edit."
+    ],
+    [
+      "Incident response",
+      "guides/scale.md#roll-out-without-losing-control",
+      "Explain which cohort to pause and how to verify that a rollback worked."
+    ],
+    [
+      "Evidence",
+      "guides/behavioral.md#practice-three-harder-prompts",
+      "Answer one mistake and one mentoring prompt. Separate your contribution from the team’s work."
+    ],
+    [
+      "Final interview",
+      "guides/order-tracking-interview.md",
+      "Return to your level’s mock with no notes. Ask a partner to change the constraint and score the revised answer."
+    ]
+  ]
+};
+const $ = id => document.getElementById(id);
+const key = "ios-prep-progress-v1";
+const scores = ["Untried", "0 · Relearn", "1 · Trace", "2 · Challenge", "3 · Complete"];
+const blank = () => Object.fromEntries(Object.keys(plans).map(n => [n, Array(Number(n)).fill(null)]));
+let saved = {version:1, plan:"30", marks:blank()};
+function valid(data) {
+  return data?.version === 1 && Object.keys(plans).includes(data.plan) &&
+    Object.keys(plans).every(n => Array.isArray(data.marks?.[n]) &&
+      data.marks[n].length === Number(n) &&
+      data.marks[n].every(i => [null,0,1,2,3].includes(i)));
+}
+function warning() {
+  $("storage").textContent = "Automatic saving is unavailable. Download a backup before closing this tab.";
+}
+try {
+  const stored = JSON.parse(localStorage.getItem(key));
+  if (valid(stored)) saved = stored;
+} catch { warning(); }
+function save() {
+  try { localStorage.setItem(key,JSON.stringify(saved)); } catch { warning(); }
+}
+const state = i => i === null ? "untried" : i === 3 ? "done" : "review";
+function render() {
+  const n = saved.plan, marks = saved.marks[n];
+  $("plan").value = n;
+  const done = marks.filter(i => i === 3).length;
+  const review = marks.filter(i => state(i) === "review").length;
+  $("meter").max = Number(n);
+  $("meter").value = done;
+  $("summary").textContent = done+" of "+n+" complete · "+review+" to review";
+  const first = marks.indexOf(null);
+  $("next").textContent = first >= 0 ? "Continue to day "+(first+1) : review ? "Review missed answers" : "All days complete";
+  $("next").disabled = done === Number(n);
+  const list = $("tasks");
+  list.replaceChildren();
+  plans[n].forEach(([name,path,task],i) => {
+    const mark = marks[i], filter = $("filter").value;
+    if (filter !== "all" && state(mark) !== filter) return;
+    const item = document.createElement("li"), content = document.createElement("div");
+    const tag = document.createElement("strong"), a = document.createElement("a");
+    const p = document.createElement("p"), select = document.createElement("select");
+    tag.textContent = "Day "+(i+1);
+    a.href = "https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/blob/main/"+path;
+    a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=name;
+    p.textContent=task;
+    select.id="score-"+i;
+    select.setAttribute("aria-label","Day "+(i+1)+" score");
+    scores.forEach((label,j) => select.add(new Option(label,String(j-1))));
+    select.value=String(mark ?? -1);
+    select.onchange=()=>{
+      marks[i]=select.value==="-1"?null:Number(select.value);
+      save(); render();
+      const after = Array.from(list.querySelectorAll("select"));
+      ($(select.id) || after.find(el => Number(el.id.slice(6))>i) || after.at(-1) || $("filter")).focus({preventScroll:true});
+    };
+    content.append(tag,a,p);
+    item.className=state(mark);
+    item.append(content,select); list.append(item);
+  });
+  if (!list.children.length) list.textContent="No days match this filter. Choose All days to see your plan.";
+}
+$("plan").onchange=()=>{ saved.plan=$("plan").value; $("filter").value="all"; save(); render(); };
+$("filter").onchange=render;
+$("next").onclick=()=>{
+  const i=saved.marks[saved.plan].indexOf(null);
+  $("filter").value=i<0?"review":"all"; render();
+  const target=i<0?$("tasks").querySelector("select"):$("score-"+i);
+  if (target) { target.closest("li").scrollIntoView({block:"center"}); target.focus({preventScroll:true}); }
+};
+$("backup").onclick=()=>{
+  const a=document.createElement("a");
+  a.download="ios-study-progress.json";
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(saved)],{type:"application/json"}));
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("restore").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  try {
+    const f=$("file").files[0];
+    if (!f || f.size>10000) throw Error();
+    const data=JSON.parse(await f.text());
+    if (!valid(data)) throw Error();
+    if (!confirm("Replace all three plans with the scores from this backup?")) return;
+    saved={version:1,plan:data.plan,marks:Object.fromEntries(Object.keys(plans).map(n=>[n,data.marks[n]]))};
+    $("filter").value="all"; save(); render();
+    $("notice").textContent="Backup restored.";
+  } catch { $("notice").textContent="Invalid backup. Your scores are unchanged."; }
+  finally { $("file").value=""; }
+};
+render();
+</script>
+</html>

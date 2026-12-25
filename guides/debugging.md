@@ -1,5 +1,7 @@
 # Debug a checkout that fails once in fifty attempts
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#debugging)
+
 A customer taps Retry on a slow connection. The price disappears, the app freezes and sometimes exits. Start a timeline. A missing label, a hang and a crash can have different causes even when reported as one bug.
 
 ## Stop on the interesting event
@@ -80,3 +82,11 @@ dwarfdump --uuid Sample.app.dSYM/Contents/Resources/DWARF/Sample
 **What goes into the issue?** Include the first affected build, an anonymized device and OS breakdown, reproduction conditions, the symbolicated application frame, event sequence and impact with a denominator. Reproduce with synthetic data, add a regression test and compare the fixed cohort with a comparable baseline. A falling crash count during falling traffic is inconclusive.
 
 Read [Apple's symbolication guide](https://developer.apple.com/documentation/xcode/adding-identifiable-symbol-names-to-a-crash-report) and [Logger reference](https://developer.apple.com/documentation/os/logger).
+
+---
+
+**Check yourself** — A production crash has only addresses. How do you decide whether an archive contains matching symbols?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Testing](testing.md) · [Next · Performance](performance.md)

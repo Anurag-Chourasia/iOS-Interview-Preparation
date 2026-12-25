@@ -1,5 +1,7 @@
 # Strings, windows and stacks
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Browse the coding problems](coding.md)
+
 Ask what counts as a character before choosing an algorithm. The examples use Swift Character values unless a narrower contract is stated. Complexity counts character operations with bounded-size graphemes and expected constant-time dictionary access. Each Swift block stands alone.
 
 ## Reverse a display name
@@ -223,3 +225,11 @@ assert(calculate(["2","3"]) == nil)
 ```
 
 **Why test subtraction?** Addition hides reversed operands. Here 10 − 3 leaves 7, then integer division gives 3. For bounded-size tokens, O(n) time and O(n) space. Use typed errors if the caller needs to distinguish malformed input from arithmetic failure.
+
+---
+
+**Check yourself** — Trace the left edge of the unique-character window through abba. Why can it never move backward?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Arrays and search](arrays.md) · [Next · Lists, trees and graphs](traversal.md)

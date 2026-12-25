@@ -1,5 +1,7 @@
 # A locked phone and a signed-out customer
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#security)
+
 A courier app can refresh in the background. A customer signs out while a token refresh is in flight. The phone locks and the old refresh finishes. **Can the app quietly sign the customer back in?** The answer depends on session ownership, storage policy and the server's authorization checks. Face ID alone cannot settle any of those decisions.
 
 The examples use fictional state. They neither prompt for biometrics nor read personal credentials. Run each independently with Swift 6 on macOS.
@@ -154,3 +156,11 @@ This intentionally accepts a narrow canonical format. A valid ID remains only a 
 **What does a third-party SDK change?** It can introduce executable code, permissions, transitive packages, outbound data and licensing obligations. Record why it is needed, inspect its data practices and privacy manifest where applicable, verify source and version, and assign an update owner. Review the release artifact as well as the manifest. A pinned version can still need a security update.
 
 **Staff follow-up** — A stricter lock policy breaks background refresh. Identify the minimum capability the background feature needs. Compare deferring work until unlock with issuing a narrower service credential. Measure missed updates and exposure, and document who owns the residual risk. Avoid weakening every credential for the sake of one optional refresh.
+
+---
+
+**Check yourself** — A token arrives after sign-out and another sign-in. What stops the older session from overwriting the new one?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Performance](performance.md) · [Next · Code quality](quality.md)

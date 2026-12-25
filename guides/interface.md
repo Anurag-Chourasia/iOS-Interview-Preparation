@@ -1,5 +1,7 @@
 # A checkout you can use with one hand
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#human-interface-guidelines)
+
 An interviewer shows a screen with five tabs, three floating buttons and an alert after every tap. **What should change first?** Ask the customer to find an existing order, edit the pickup time and return without losing the draft. Observe where the interface makes them guess.
 
 ## Choose a destination
@@ -61,3 +63,11 @@ The layout decides whether there is room. The selection survives because it belo
 **How do SF Symbols help?** System symbols provide familiar concepts with weights and scales that can align with text. Use Image(systemName:) or UIImage(systemName:), check OS availability and supply a fallback when necessary. Label an icon-only action by its purpose. A trash symbol cannot tell someone which order will be removed.
 
 Read [typography](https://developer.apple.com/design/human-interface-guidelines/typography) and [SF Symbols](https://developer.apple.com/sf-symbols/). Then try the entire flow with large text, no haptics and only one hand.
+
+---
+
+**Check yourself** — A customer must choose one pickup slot from 40 options. Which control works at the largest text size?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Dynamic programming and windows](state.md) · [Next · UIKit](uikit.md)

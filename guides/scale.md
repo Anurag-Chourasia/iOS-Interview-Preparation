@@ -1,5 +1,7 @@
 # One percent of customers is still a lot of people
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#large-scale-systems)
+
 A new recommendation panel raises clicks, slows launch and increases support tickets. The team wants to ship it worldwide. **What result would make you stop?** Define the decision rule before looking at the experiment.
 
 ## Scale the right resource
@@ -87,3 +89,11 @@ assert(crashFreeFraction([]) == nil)
 **What must match between iOS and Android?** Share eligibility, event semantics, monetary units, error recovery and accessibility outcomes. Let navigation and controls follow platform conventions. Run common fixtures for duplicate events, missing data and older app versions. Feature parity may need a fallback when a platform lacks a capability.
 
 **Principal round** — A pilot improves checkout completion by one percentage point overall but makes the slowest devices unusable. Break out the affected cohort, validate sample size and investigate selection effects. Pause expansion there, measure a lightweight fallback and set a deadline for the next decision. Report both customer impact and the cost of maintaining divergent paths.
+
+---
+
+**Check yourself** — A rollout improves completion overall while older phones regress. What would make you pause it?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Fintech](fintech.md) · [Next · Behavioral interview](behavioral.md)

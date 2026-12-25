@@ -1,5 +1,7 @@
 # Architecture when a pickup order changes
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#architecture-and-solid)
+
 A restaurant has one counter. A customer places an order, the kitchen prepares it and the cashier announces the order number. Tomorrow the restaurant adds delivery, scheduled pickup and email receipts. Which parts should change?
 
 Start with one concrete change. A pattern earns its place when you can name the change it contains, the behavior it protects and the complexity it adds.
@@ -231,3 +233,11 @@ let pipeline = fetchStatus(URLRequest(url: endpoint), session: .shared)
 **Combine or RxSwift?** Combine exposes typed failures and demand. RxSwift Observable uses an error event and lacks the same demand protocol. Compare deployment requirements, existing expertise, operators and tests. Avoid a wholesale migration just to rename operators. Test cancellation, sharing, scheduling and replay at the boundary. Compare with [RxSwift's delivery screen](rxswift.md).
 
 Read Apple's [Combine overview](https://developer.apple.com/documentation/combine) and [URLSession publisher guide](https://developer.apple.com/documentation/foundation/urlsession/processing_url_session_data_task_results_with_combine).
+
+---
+
+**Check yourself** — A new formatter returns the correct message and the wrong order ID. Which promise failed?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Localization](localization.md) · [Next · Networking](networking.md)

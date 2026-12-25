@@ -1,5 +1,7 @@
 # Which iOS framework owns this feature?
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#platform-features)
+
 A restaurant wants a pickup widget, a QR code at the counter, a voice shortcut, a route preview and a camera that recognizes receipts. Before naming an API, ask **where does the experience run, what data does it need and what happens if permission is denied?**
 
 ## Share a small snapshot
@@ -127,3 +129,11 @@ assert(rendered?.width == 40 && rendered?.height == 30)
 **What would you verify beyond dimensions?** Check orientation, color management, the appearance of edges and memory use on full-size photos. Filters such as blur can change the extent. A still-image helper cannot stand in for a complete Photos extension or a live video pipeline.
 
 See [AVFoundation](https://developer.apple.com/documentation/avfoundation), [Core Image](https://developer.apple.com/documentation/coreimage) and [the Photos editing contract](https://developer.apple.com/documentation/photosui/phcontenteditingcontroller).
+
+---
+
+**Check yourself** — A widget still shows the previous account. Where should sensitive display data have been excluded?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Notifications](notifications.md) · [Next · RxSwift](rxswift.md)

@@ -1,12 +1,14 @@
 # Two customers and one remaining seat
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#concurrency)
+
 Two customers see one seat. Both tap Reserve. The app uses an actor and passes Thread Sanitizer. Can both people still receive a confirmation?
 
 Yes. A data race involves unsynchronized access to memory with at least one write. A logical race can occur even when every individual access is protected. The examples below run independently as Swift 6 scripts.
 
 ## Protect a decision
 
-**What does actor isolation buy me?** Think of a single ticket clerk. The clerk serves one person at a time, but can start serving someone else while waiting for a manager to call back. At an await, the assumptions you made before suspension may expire.
+**What does actor isolation buy me?** Think of a single ticket clerk. The clerk serves one person at a time, but can start serving someone else while waiting for a manager to call back. This is **actor reentrancy**. At an await, the assumptions you made before suspension may expire.
 
 ```swift
 actor Seats {
@@ -224,3 +226,11 @@ Both values were produced before iteration began. Keeping only the newest full s
 Explain how you would test a stale response without sleeps. Deliver the current reply first, then explicitly release the older reply and assert the screen stayed correct.
 
 Read [DispatchQueue](https://developer.apple.com/documentation/dispatch/dispatchqueue), [OperationQueue](https://developer.apple.com/documentation/foundation/operationqueue), [Swift concurrency](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/) and [checked continuations](https://developer.apple.com/documentation/swift/checkedcontinuation).
+
+---
+
+**Check yourself** — Can two callers observe one available seat without a data race? Point to the decision that must stay together.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Memory management](memory.md) · [Next · Objective-C runtime](runtime.md)

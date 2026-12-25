@@ -1,5 +1,7 @@
 # Turn a real decision into an interview answer
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#behavioral-interview)
+
 Pick one incident you can describe without revealing customer, employer or colleague information. A classroom project, open-source contribution or personal app is enough. Use the example below for practice only. Never present it as your own work.
 
 ## Start with one disputed decision
@@ -49,3 +51,11 @@ Give yourself one point for each answer you can support with a specific observat
 - What will you do differently next time?
 
 Repeat the weakest part with a partner. Ask them to interrupt once with “How do you know?” Then run the [technical mock interview](order-tracking-interview.md).
+
+---
+
+**Check yourself** — What evidence changed your own position in a disagreement, and what did you personally do next?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Large-scale systems](scale.md) · [Next · Mock interview](order-tracking-interview.md)

@@ -1,5 +1,7 @@
 # Review a change that makes checkout shorter
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#code-quality)
+
 A pull request replaces three error cases with one optional. It removes 35 lines. **Would you approve it?** First ask what the caller does with each error. If a missing quote prompts a refresh and a declined order stops submission, merging the states changes behavior.
 
 ## Review the promise
@@ -106,3 +108,11 @@ assert(remaining(deadline: 15, now: 18) == 0)
 **How should branches work?** Prefer short-lived branches from a protected integration branch when the team can integrate frequently. Use a release branch when maintaining multiple supported versions requires it. Track fixes across branches and verify the artifact tied to the release tag. Long-lived divergence makes the next merge a separate project.
 
 Practice reviewing the [stale acknowledgement tests](testing.md#make-the-bug-deterministic). Identify one change you would block and one you would leave as an optional suggestion.
+
+---
+
+**Check yourself** — A shorter function collapses pending and declined into nil. Which caller behavior could change?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Security](security.md) · [Next · CI and delivery](delivery.md)

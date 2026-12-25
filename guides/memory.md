@@ -1,5 +1,7 @@
 # The menu that gets heavier every time you open it
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#memory-management)
+
 A restaurant list scrolls smoothly at launch. Open a menu, scroll its photos, close it and repeat. By the fifth visit the app stutters. The memory graph climbs. **Which observation would convince you there is a leak?**
 
 Start with three competing explanations. Menus survive after dismissal, decoded images accumulate in a legitimate cache, or temporary allocations spike while a screen is in use. They can occur together. The examples below run independently.
@@ -152,3 +154,11 @@ This toy cache stores encoded bytes. For a decoded bitmap, estimate cost with by
 Draw a graph for a menu retained by a coordinator, a loader and a callback. Remove one edge at a time. Name the measurement that would distinguish a fixed cycle from a cache warming up.
 
 Read Apple's guides to [memory investigation](https://developer.apple.com/documentation/xcode/gathering-information-about-memory-use), [NSCache](https://developer.apple.com/documentation/foundation/nscache), [thumbnail creation](https://developer.apple.com/documentation/imageio/cgimagesourcecreatethumbnailatindex(_:_:_:)) and [managed object contexts](https://developer.apple.com/documentation/coredata/nsmanagedobjectcontext).
+
+---
+
+**Check yourself** — A menu survives dismissal. Which reference would you inspect first, and how would you prove the fix?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Swift fundamentals](swift.md) · [Next · Concurrency](concurrency.md)

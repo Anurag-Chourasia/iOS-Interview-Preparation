@@ -1,5 +1,7 @@
 # One order, six interview rounds
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#mock-interview)
+
 A customer opens order 42. The restaurant marks it ready. The phone goes offline, then shows “Preparing” again. Walk through the same incident at increasing levels of responsibility.
 
 Pick one round. Spend five minutes explaining your decision aloud. Have a partner read the follow-up before you open the answer.
@@ -106,3 +108,11 @@ Pilot the shared read contract with two teams. Track time to integrate, stale di
 Write down one assumption you changed, one counterexample that changed it and one observation that would prove your fix failed. For a behavioral round, describe a real incident you handled and identify your own decision, the disagreement and the outcome. Keep this fictional exercise separate from your work history.
 
 Return to the [roadmap](../ROADMAP.md) or practice [networking](networking.md).
+
+---
+
+**Check yourself** — What new constraint would make your answer fail? Explain the change without reopening the suggested answer.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Behavioral interview](behavioral.md) · [Choose another question](../QUESTIONS.md)

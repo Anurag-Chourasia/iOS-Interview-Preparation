@@ -1,5 +1,7 @@
 # Arrays and decisions you can prove
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Browse the coding problems](coding.md)
+
 Practice each Swift block independently. Inputs use integers small enough for all intermediate arithmetic to fit in Int. If the interviewer removes that guarantee, discuss checked arithmetic before implementing the same solution. Hash table bounds below assume expected constant-time lookups. Space costs exclude returned output unless noted.
 
 ## Two receipts add to a refund
@@ -254,3 +256,11 @@ assert(firstMatch([], 1) == nil)
 ```
 
 **Why keep searching after equality?** The midpoint might be the third match. At termination the insertion position can equal the array count, so check bounds before reading. O(log n) time on a sorted array and O(1) space. Sorting a fresh input for one lookup costs more than scanning it.
+
+---
+
+**Check yourself** — Explain why checking for a complement after inserting the current element can produce a false match.
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Coding practice](coding.md) · [Next · Strings and stacks](strings.md)

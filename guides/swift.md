@@ -1,5 +1,7 @@
 # Swift through a checkout bug
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#swift-fundamentals)
+
 The customer taps **Save for later**, changes the basket, then opens the saved order. Somehow the old order changed too. Before reaching for a design pattern, draw two boxes and ask what each box owns.
 
 Run each Swift block independently in Swift 6. Predict which assertion would fail if you changed one declaration.
@@ -276,3 +278,11 @@ Reverse the operands. If a reviewer needs to open the implementation to know whi
 Rebuild the saved order so that editing the address book leaves old receipts untouched. Add a test that changes the same address twice. Then ask which screen, if any, should continue showing live edits.
 
 Check the Swift language guide on [ownership](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/), [properties](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/properties/), [protocols](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/protocols/) and [access control](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/accesscontrol/).
+
+---
+
+**Check yourself** — If a struct contains a class, which edits are visible in both copies?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Start here](../ROADMAP.md) · [Next · Memory management](memory.md)

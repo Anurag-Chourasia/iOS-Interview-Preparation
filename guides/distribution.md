@@ -1,5 +1,7 @@
 # From a signed build to a working purchase
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#app-store-distribution)
+
 A release candidate installs on a developer's phone. A beta tester cannot install it. Another tester pays for premium access and still sees the paywall. Start with the failing boundary. Installation, distribution, payment and entitlement are separate decisions.
 
 ## Identify the build
@@ -108,3 +110,11 @@ Read [current entitlements](https://developer.apple.com/documentation/storekit/t
 **How should optional maps or lessons arrive?** Consider [Background Assets](https://developer.apple.com/documentation/backgroundassets) for supported systems. Version content, verify readiness, handle unavailable space and let users retry. Preserve the minimum experience needed to launch without a successful download. Do not treat downloadable content as a channel for changing executable behavior.
 
 **A device lacks the feature. Should installation fail?** Declare a required capability only when the app cannot function without it. Check optional hardware, API availability and authorization separately at runtime. A supported camera with permission denied is different from a device without that camera.
+
+---
+
+**Check yourself** — A purchase succeeds and the app closes before finishing the transaction. How do you avoid double credit?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · CI and delivery](delivery.md) · [Next · System design](design.md)

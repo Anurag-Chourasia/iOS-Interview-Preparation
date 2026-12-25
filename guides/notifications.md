@@ -1,5 +1,7 @@
 # The order was delivered before the notification
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#notifications)
+
 A phone reconnects and displays “Your food is ready” after the customer already collected it. The provider saw a successful response. **Which part of delivery did that response confirm?** Acceptance by the push service. It cannot establish that the phone displayed the message, the customer saw it or the order is still ready.
 
 ## Separate consent from routing
@@ -96,3 +98,11 @@ assert(route(orderID: 42, visibleOrders: [42]) == .order(42))
 **What if the phone comes online an hour later?** Set apns-expiration to reflect business relevance. Zero requests immediate delivery without storage for later redelivery. Expiration cannot retract information already shown or replace a freshness check. Coalesce replaceable updates per order. Preserve distinct receipts where every event matters.
 
 **How do you measure success?** Separate provider acceptance, invalid token rates, observed app receipts, opens and successful task completion. Record the denominator and avoid treating missing telemetry as proof of nondelivery. Compare end-to-end status age and duplicate alerts by version. Prefer fewer relevant alerts over repeated attempts to manufacture an open.
+
+---
+
+**Check yourself** — How can the provider report success while the customer never sees a pickup update?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Persistence](persistence.md) · [Next · Platform features](features.md)

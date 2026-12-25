@@ -1,5 +1,7 @@
 # Networking an order screen
 
+[Study guide](../README.md) · [Roadmap](../ROADMAP.md) · [Find a question](../QUESTIONS.md#networking)
+
 The customer sees “Preparing” after a restaurant marks an order ready. Which part of the journey can you prove worked? Start with the bytes, then the meaning of those bytes, then whether the screen should accept them.
 
 ## Did the request succeed?
@@ -141,3 +143,11 @@ assert(fresh && !delayed && !wrongVisit && view.latest == 9)
 ### References and practice
 
 Review [URLSession](https://developer.apple.com/documentation/foundation/urlsession), [background downloads](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background) and [HTTP idempotence](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2). Then run the [order tracking interview](order-tracking-interview.md).
+
+---
+
+**Check yourself** — A payment times out after submission. Which fact is missing before retrying?
+
+[Record your answer](../PROGRESS.md) · [7 days](../7-DAYS.md) · [30 days](../30-DAYS.md) · [90 days](../90-DAYS.md)
+
+[Previous · Architecture and SOLID](architecture.md) · [Next · Persistence](persistence.md)
