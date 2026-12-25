@@ -1,5 +1,11 @@
 # Interview question index
 
+**[Practice 799 individual iOS questions and 41 coding exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html)**
+
+Search by API or question number, answer aloud and mark each one **Done** or **Review later**. Open **Go deeper** for a related worked example or follow-up. Several questions share a case study.
+
+The chapter prompts below are another way into the same material. They overlap with the numbered questions.
+
 Use **⌘F** on Mac, **Ctrl+F** on Windows or **Find in Page** on mobile. Search by concept, API name or coding problem. Each link opens the section containing the prompt. Predict the answer before reading it.
 
 [Roadmap](ROADMAP.md) · [Coding problems](guides/coding.md) · [Continue practice](https://anurag-chourasia.github.io/iOS-Interview-Preparation/) · [Home](README.md)
@@ -326,9 +332,14 @@ Use **⌘F** on Mac, **Ctrl+F** on Windows or **Find in Page** on mobile. Search
 - [Can you reverse a singly linked list without an extra list?](guides/traversal.md#reverse-a-chain)
 - [Who else sees the change?](guides/traversal.md#reverse-a-chain)
 
-**[Linked List Cycle · Linked List Cycle II](guides/traversal.md#find-a-loop-and-its-entrance)**
+**[Linked List Cycle](guides/traversal.md#detect-a-repeated-node)**
 
-- [Can you detect a loop with two walkers?](guides/traversal.md#find-a-loop-and-its-entrance)
+- [Can two stops with the same name prove a route loops?](guides/traversal.md#detect-a-repeated-node)
+- [What if stamps cost too much memory?](guides/traversal.md#detect-a-repeated-node)
+
+**[Linked List Cycle II](guides/traversal.md#find-a-loop-and-its-entrance)**
+
+- [Can you find the first node on a loop without storing the route?](guides/traversal.md#find-a-loop-and-its-entrance)
 - [Why restart one walker at the head?](guides/traversal.md#find-a-loop-and-its-entrance)
 - [Why disconnect the last link?](guides/traversal.md#find-a-loop-and-its-entrance)
 

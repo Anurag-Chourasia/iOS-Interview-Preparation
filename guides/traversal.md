@@ -34,9 +34,44 @@ assert(head === last && last.next === first && first.next == nil)
 
 **Who else sees the change?** Anyone holding the old head now sees a tail. Require an acyclic list and permission to mutate the nodes. O(n) time and O(1) auxiliary space.
 
+## Detect a repeated node
+
+**Can two stops with the same name prove a route loops?** Only a repeated object proves a loop. Picture a ticket inspector stamping each station's unique ID. Finding an existing stamp ends the search even when the route has no final station.
+
+```swift
+final class Station {
+    let name: String
+    var next: Station?
+    init(_ name: String) { self.name = name }
+}
+
+func hasCycle(_ first: Station?) -> Bool {
+    var seen = Set<ObjectIdentifier>()
+    var current = first
+    while let node = current {
+        if !seen.insert(ObjectIdentifier(node)).inserted { return true }
+        current = node.next
+    }
+    return false
+}
+
+assert(!hasCycle(nil))
+let first = Station("Central")
+let second = Station("Central")
+first.next = second
+assert(!hasCycle(first))
+second.next = second
+assert(hasCycle(first))
+second.next = first
+assert(hasCycle(first))
+second.next = nil
+```
+
+**What if stamps cost too much memory?** For n distinct reachable nodes this takes expected O(n) time and O(n) space. Compare two walkers instead. The next exercise also finds the entrance with O(1) extra space.
+
 ## Find a loop and its entrance
 
-**Can you detect a loop with two walkers?** One walker advances twice as quickly. On a cycle the gap changes by one step per turn modulo the cycle length, so eventually they meet. A fast walker reaching the end rules out a loop.
+**Can you find the first node on a loop without storing the route?** First find a meeting point. One walker advances twice as quickly. On a cycle the gap changes by one step per turn modulo the cycle length, so eventually they meet. A fast walker reaching the end rules out a loop.
 
 ```swift
 final class Stop {

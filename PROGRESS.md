@@ -2,6 +2,8 @@
 
 **[Open the tracker](https://anurag-chourasia.github.io/iOS-Interview-Preparation/)**
 
+[Practice individual questions](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html) and mark them separately from plan days. The same backup carries both sets of marks.
+
 ## Save your place
 
 1. Try the task, then open the lesson to check your answer.

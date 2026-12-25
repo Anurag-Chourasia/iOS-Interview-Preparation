@@ -42,7 +42,7 @@ For a mock round, let your partner pick one change halfway through. Try duplicat
 ## Lists, trees and graphs
 
 - [Reverse Linked List](traversal.md#reverse-a-chain)
-- [Linked List Cycle](traversal.md#find-a-loop-and-its-entrance)
+- [Linked List Cycle](traversal.md#detect-a-repeated-node)
 - [Linked List Cycle II](traversal.md#find-a-loop-and-its-entrance)
 - [Merge Two Sorted Lists](traversal.md#merge-two-sorted-queues)
 - [Maximum Depth of Binary Tree](traversal.md#measure-tree-depth)

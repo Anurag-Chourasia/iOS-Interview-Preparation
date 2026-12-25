@@ -44,7 +44,7 @@ summary{padding:.65rem 0}
 <div class="row" id="actions"><button id="done">Done</button><button id="review">Review later</button></div>
 </section>
 <div class="row"><span id="storage">Progress saves in this browser on this device.</span><button id="undo" hidden>Undo</button></div>
-<footer><a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation/blob/main/QUESTIONS.md">Find a question</a>
+<footer><a href="questions.html">799 questions · 41 exercises</a>
 <a href="https://github.com/Anurag-Chourasia/iOS-Interview-Preparation">Full guide</a></footer>
 <details><summary>Move progress to another device</summary>
 <p>Save a backup, then restore it in the other browser. This also works with backups from the original offline tracker.</p>
@@ -700,6 +700,7 @@ const plans = {
   ]
 };
 const $ = id => document.getElementById(id);
+const questionKey="ios-prep-questions-v1";
 const key = "ios-prep-progress-v1";
 const blank = () => Object.fromEntries(Object.keys(plans).map(n => [n, Array(Number(n)).fill(null)]));
 let saved = {version:1, plan:"30", marks:blank()};
@@ -782,7 +783,9 @@ $("day").onchange=()=>{ resetUndo(); saved.day=Number($("day").value); resume();
 $("backup").onclick=()=>{
   const a=document.createElement("a");
   a.download="ios-study-progress.json";
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(saved)],{type:"application/json"}));
+  let questions;
+  try {questions=localStorage.getItem(questionKey) || undefined;} catch {warning()}
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({...saved,questions})],{type:"application/json"}));
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 $("restore").onclick=()=>$("file").click();
@@ -791,8 +794,12 @@ $("file").onchange=async()=>{
     const f=$("file").files[0];
     if (!f || f.size>10000) throw Error();
     const data=JSON.parse(await f.text());
-    if (!valid(data)) throw Error();
-    if (!confirm("Replace all three plans with the progress from this backup?")) return;
+    if (!valid(data) || (data.questions!==undefined && (typeof data.questions!=="string" || !/^[dr-]{840}$/.test(data.questions)))) throw Error();
+    if (!confirm(data.questions ? "Replace all three plans and question marks with this backup?" : "Replace all three plans? Existing question marks will stay unchanged.")) return;
+    if(data.questions!==undefined){
+      try{localStorage.setItem(questionKey,data.questions)}
+      catch{$("notice").textContent="Storage is blocked. Backup could not be restored.";return}
+    }
     saved={version:1,plan:data.plan,marks:Object.fromEntries(Object.keys(plans).map(n=>[n,data.marks[n]]))};
     resetUndo(); saved.day=data.day; resume();
     $("notice").textContent="Backup restored.";

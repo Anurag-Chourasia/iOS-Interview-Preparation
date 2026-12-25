@@ -4,7 +4,7 @@
 
 Try one question. Open the lesson to check your answer. Choose **Done** or **Review later**. Your browser saves your place automatically.
 
-[Find a question](QUESTIONS.md) · [Browse 41 coding exercises](guides/coding.md) · [Choose your level](ROADMAP.md)
+[799 iOS questions](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html) · [41 Swift exercises](https://anurag-chourasia.github.io/iOS-Interview-Preparation/questions.html#t27) · [Chapter index](QUESTIONS.md) · [Choose your level](ROADMAP.md)
 
 <details>
 <summary>Study plans and progress</summary>
